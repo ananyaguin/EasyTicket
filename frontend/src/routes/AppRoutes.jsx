@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import EmptyState from '../components/EmptyState'
 import Button from '../components/Button'
+import ProtectedRoute, { GuestRoute } from '../components/ProtectedRoute'
 import AppLayout from '../layouts/AppLayout'
 import AuthLayout from '../layouts/AuthLayout'
 import DashboardLayout from '../layouts/DashboardLayout'
@@ -44,27 +45,35 @@ export default function AppRoutes() {
             <Route path="/journeys" element={<JourneyResultsPage />} />
             <Route path="/journeys/:id" element={<MatchDetailsPage />} />
           </Route>
-          <Route element={<AuthLayout />}>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/register" element={<RegisterPage />} />
+          <Route element={<GuestRoute />}>
+            <Route element={<AuthLayout />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+            </Route>
           </Route>
-          <Route element={<DashboardLayout nav={contributorNav} />}>
-            <Route path="/contributor" element={<ContributorDashboard />} />
-            <Route path="/contributor/intentions/new" element={<IntentionFormPage />} />
-            <Route path="/contributor/journeys" element={<MyJourneysPage />} />
-            <Route path="/contributor/activity" element={<MatchingActivityPage />} />
-            <Route path="/contributor/notifications" element={<NotificationsPage />} />
-            <Route path="/contributor/profile" element={<ProfilePage role="contributor" />} />
+          <Route element={<ProtectedRoute role="CONTRIBUTOR" />}>
+            <Route element={<DashboardLayout nav={contributorNav} />}>
+              <Route path="/contributor" element={<ContributorDashboard />} />
+              <Route path="/contributor/intentions/new" element={<IntentionFormPage />} />
+              <Route path="/contributor/journeys" element={<MyJourneysPage />} />
+              <Route path="/contributor/activity" element={<MatchingActivityPage />} />
+              <Route path="/contributor/notifications" element={<NotificationsPage />} />
+              <Route path="/contributor/profile" element={<ProfilePage role="contributor" />} />
+            </Route>
           </Route>
-          <Route element={<DashboardLayout nav={seekerNav} />}>
-            <Route path="/seeker" element={<SeekerDashboard />} />
-            <Route path="/seeker/searches" element={<MySearchesPage />} />
-            <Route path="/seeker/requests" element={<MyRequestsPage />} />
-            <Route path="/seeker/notifications" element={<NotificationsPage />} />
-            <Route path="/seeker/profile" element={<ProfilePage role="seeker" />} />
+          <Route element={<ProtectedRoute role="SEEKER" />}>
+            <Route element={<DashboardLayout nav={seekerNav} />}>
+              <Route path="/seeker" element={<SeekerDashboard />} />
+              <Route path="/seeker/searches" element={<MySearchesPage />} />
+              <Route path="/seeker/requests" element={<MyRequestsPage />} />
+              <Route path="/seeker/notifications" element={<NotificationsPage />} />
+              <Route path="/seeker/profile" element={<ProfilePage role="seeker" />} />
+            </Route>
           </Route>
-          <Route element={<DashboardLayout nav={adminNav} />}>
-            <Route path="/admin" element={<AdminDashboard />} />
+          <Route element={<ProtectedRoute role="ADMIN" />}>
+            <Route element={<DashboardLayout nav={adminNav} />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+            </Route>
           </Route>
           <Route path="*" element={<MissingPage />} />
         </Routes>

@@ -5,13 +5,15 @@ import NotificationCard from '../../components/NotificationCard'
 import PageHeader from '../../components/PageHeader'
 import SampleNotice from '../../components/SampleNotice'
 import StatCard from '../../components/StatCard'
+import { useAuth } from '../../hooks/useAuth'
 import { contributorJourneys, contributorStats, sampleNotifications } from '../../data/sample'
 
 export default function ContributorDashboard() {
+  const { user } = useAuth()
   return (
     <div>
       <PageHeader
-        title="Welcome back"
+        title={user ? `Welcome back, ${user.fullName}` : 'Welcome back'}
         description="This is the contributor overview. Counts below come from the sample intentions on this page."
         action={<Button to="/contributor/intentions/new">Submit cancellation intention</Button>}
       />

@@ -5,12 +5,14 @@ import PageHeader from '../../components/PageHeader'
 import SampleNotice from '../../components/SampleNotice'
 import SearchPanel from '../../components/SearchPanel'
 import StatCard from '../../components/StatCard'
+import { useAuth } from '../../hooks/useAuth'
 import { sampleJourneys, sampleRequests, sampleSearches } from '../../data/sample'
 
 const initial = { from: '', to: '', date: '', travelClass: '', passengers: '1' }
 
 export default function SeekerDashboard() {
   const navigate = useNavigate()
+  const { user } = useAuth()
   const [draft, setDraft] = useState(initial)
 
   function search(event) {
@@ -27,7 +29,7 @@ export default function SeekerDashboard() {
   return (
     <div>
       <PageHeader
-        title="Welcome back"
+        title={user ? `Welcome back, ${user.fullName}` : 'Welcome back'}
         description="Search a route, then review sample intentions. Booking still happens on an authorised railway channel."
       />
       <section className="mt-5 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">

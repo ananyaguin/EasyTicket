@@ -1,6 +1,8 @@
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
+import { homeFor } from '../utils/roles'
 import Brand from './Brand'
 import Button from './Button'
 
@@ -16,9 +18,18 @@ function itemClass(active) {
 
 export default function Navbar() {
   const location = useLocation()
+  const { user } = useAuth()
   const here = `${location.pathname}${location.hash}`
   const [openPath, setOpenPath] = useState('')
   const open = openPath === here
+  const accountLink = user
+    ? <Button to={homeFor(user.role)}>Dashboard</Button>
+    : (
+      <>
+        <Button variant="ghost" to="/login">Login</Button>
+        <Button to="/register">Get Started</Button>
+      </>
+    )
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
@@ -38,8 +49,7 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
-          <Button variant="ghost" to="/login">Login</Button>
-          <Button to="/register">Get Started</Button>
+          {accountLink}
         </div>
         <button
           type="button"
@@ -65,8 +75,12 @@ export default function Navbar() {
             )
           ))}
           <div className="grid gap-2 pt-2">
-            <Button variant="outline" to="/login" className="w-full">Login</Button>
-            <Button to="/register" className="w-full">Get Started</Button>
+            {user ? <Button to={homeFor(user.role)} className="w-full">Dashboard</Button> : (
+              <>
+                <Button variant="outline" to="/login" className="w-full">Login</Button>
+                <Button to="/register" className="w-full">Get Started</Button>
+              </>
+            )}
           </div>
         </nav>
       )}

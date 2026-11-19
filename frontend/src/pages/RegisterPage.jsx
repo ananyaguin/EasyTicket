@@ -3,6 +3,9 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Input from '../components/Input'
+import { useAuth } from '../hooks/useAuth'
+import { apiError } from '../services/api'
+import { homeFor } from '../utils/roles'
 import { emailError, hasErrors, passwordError, phoneError, required } from '../utils/validate'
 
 const roles = [
@@ -16,7 +19,10 @@ export default function RegisterPage() {
   const [params] = useSearchParams()
   const initialRole = params.get('role') === 'seeker' ? 'seeker' : params.get('role') === 'contributor' ? 'contributor' : ''
   const navigate = useNavigate()
+  const { register } = useAuth()
   const [showPassword, setShowPassword] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [values, setValues] = useState({
     name: '',
     email: '',
@@ -34,10 +40,11 @@ export default function RegisterPage() {
 
   function update(event) {
     const { name, value } = event.target
+    setFormError('')
     setValues((current) => ({ ...current, [name]: value }))
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
     const nextErrors = {
       name: required(values.name, 'Full name'),
@@ -48,18 +55,33 @@ export default function RegisterPage() {
       accountType: required(values.accountType, 'Account type'),
     }
     setErrors(nextErrors)
+    setFormError('')
     if (hasErrors(nextErrors)) return
-    navigate(values.accountType === 'contributor' ? '/contributor' : '/seeker', { state: { preview: true } })
+    const role = values.accountType === 'contributor' ? 'CONTRIBUTOR' : 'SEEKER'
+    setSubmitting(true)
+    try {
+      const user = await register({
+        fullName: values.name.trim(),
+        email: values.email.trim(),
+        password: values.password,
+        role,
+      })
+      navigate(homeFor(user.role), { replace: true })
+    } catch (error) {
+      setFormError(apiError(error, 'Registration failed. Try again.'))
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight text-navy">Create your preview</h1>
-      <p className="mt-2 text-sm leading-6 text-muted">Choose a role, then open its dashboard. Nothing is stored.</p>
+      <h1 className="text-3xl font-semibold tracking-tight text-navy">Create your account</h1>
+      <p className="mt-2 text-sm leading-6 text-muted">Choose a role. Your account is saved and you are signed in.</p>
       <form onSubmit={submit} noValidate className="mt-8 space-y-4">
         <Input label="Full name" name="name" autoComplete="name" value={values.name} onChange={update} error={errors.name} />
         <Input label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={update} error={errors.email} />
-        <Input label="Phone number" name="phone" type="tel" autoComplete="tel" inputMode="numeric" value={values.phone} onChange={update} error={errors.phone} hint="10 digits. This stays in the form preview." />
+        <Input label="Phone number" name="phone" type="tel" autoComplete="tel" inputMode="numeric" value={values.phone} onChange={update} error={errors.phone} hint="10 digits. Checked on this form. It is not stored with the account yet." />
         <Input label="Password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={values.password} onChange={update} error={errors.password} end={passwordToggle} hint="At least 8 characters." />
         <Input label="Confirm password" name="confirm" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={values.confirm} onChange={update} error={errors.confirm} />
         <fieldset>
@@ -87,10 +109,11 @@ export default function RegisterPage() {
           </div>
           {errors.accountType && <p className="mt-1.5 text-xs text-danger">{errors.accountType}</p>}
         </fieldset>
-        <Button type="submit" className="w-full">Create preview</Button>
+        {formError && <p className="text-sm text-danger">{formError}</p>}
+        <Button type="submit" className="w-full" disabled={submitting}>{submitting ? 'Creating account' : 'Create account'}</Button>
       </form>
       <p className="mt-6 text-sm text-muted">
-        Already have a preview? <Link to="/login" className="font-semibold text-navy">Login</Link>
+        Already have an account? <Link to="/login" className="font-semibold text-navy">Login</Link>
       </p>
     </div>
   )

@@ -1,39 +1,58 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Button from '../components/Button'
 import Input from '../components/Input'
+import { useAuth } from '../hooks/useAuth'
+import { apiError } from '../services/api'
+import { homeFor } from '../utils/roles'
 import { emailError, hasErrors, required } from '../utils/validate'
 
 const empty = { email: '', password: '' }
 
 export default function LoginPage() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { login } = useAuth()
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState(empty)
   const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(false)
   const [forgot, setForgot] = useState(false)
-  const [ready, setReady] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
   function update(event) {
-    setReady(false)
+    setFormError('')
     setValues((current) => ({ ...current, [event.target.name]: event.target.value }))
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
     const nextErrors = {
       email: emailError(values.email),
       password: required(values.password, 'Password'),
     }
     setErrors(nextErrors)
-    setReady(!hasErrors(nextErrors))
+    setFormError('')
+    if (hasErrors(nextErrors)) return
+    setSubmitting(true)
+    try {
+      const user = await login(values.email, values.password, remember)
+      const destination = location.state?.from
+      const sameRole = destination && destination.startsWith(homeFor(user.role))
+      navigate(sameRole ? destination : homeFor(user.role), { replace: true })
+    } catch (error) {
+      setFormError(apiError(error, 'Login failed. Check the email and password.'))
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <div>
       <h1 className="text-3xl font-semibold tracking-tight text-navy">Login</h1>
-      <p className="mt-2 text-sm leading-6 text-muted">Use your EasyTicket email. This screen checks the form only.</p>
+      <p className="mt-2 text-sm leading-6 text-muted">Use the email and password for your EasyTicket account.</p>
       <form onSubmit={submit} noValidate className="mt-8 space-y-4">
         <Input label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={update} error={errors.email} />
         <Input
@@ -61,20 +80,12 @@ export default function LoginPage() {
         </div>
         {forgot && (
           <p className="rounded-xl bg-white px-3 py-2 text-sm text-muted">
-            Password reset is not connected yet. Use the register page if you want to preview an account layout.
+            Password reset is not available yet.
           </p>
         )}
-        <Button type="submit" className="w-full">Login</Button>
+        {formError && <p className="text-sm text-danger">{formError}</p>}
+        <Button type="submit" className="w-full" disabled={submitting}>{submitting ? 'Signing in' : 'Login'}</Button>
       </form>
-      {ready && (
-        <div className="mt-4 rounded-xl border border-line bg-white p-4 text-sm leading-6 text-muted">
-          <p>The form is valid{remember ? ', including remember me' : ''}. Authentication is not connected, so choose a preview dashboard.</p>
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <Button variant="outline" to="/contributor" className="flex-1">Contributor preview</Button>
-            <Button variant="outline" to="/seeker" className="flex-1">Seeker preview</Button>
-          </div>
-        </div>
-      )}
       <p className="mt-6 text-sm text-muted">
         New to EasyTicket? <Link to="/register" className="font-semibold text-navy">Create an account</Link>
       </p>

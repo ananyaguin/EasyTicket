@@ -27,7 +27,7 @@ export default function AuthLayout() {
             ))}
           </ul>
         </div>
-        <p className="text-xs text-white/50">UI preview. Sign-in is not connected yet.</p>
+        <p className="text-xs text-white/50">Sign in with your EasyTicket account. Railway booking stays on an authorised channel.</p>
       </section>
       <section className="flex flex-col bg-canvas px-4 py-6 sm:px-8">
         <div className="lg:hidden">

@@ -3,6 +3,7 @@ import Button from '../components/Button'
 import ConfirmationModal from '../components/ConfirmationModal'
 import Input from '../components/Input'
 import PageHeader from '../components/PageHeader'
+import { useAuth } from '../hooks/useAuth'
 
 const copy = {
   contributor: {
@@ -16,21 +17,22 @@ const copy = {
 }
 
 export default function ProfilePage({ role }) {
+  const { user } = useAuth()
   const account = copy[role]
   const [updates, setUpdates] = useState(true)
   const [open, setOpen] = useState(false)
 
   return (
     <div>
-      <PageHeader title="My profile" description="Preview fields only. Account settings are not saved." />
+      <PageHeader title="My profile" description="These details come from your EasyTicket account." />
       <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="rounded-2xl border border-line bg-white p-5 shadow-card">
           <h2 className="text-lg font-semibold text-navy">Profile information</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <Input label="Name" name="name" defaultValue="Preview account" readOnly />
-            <Input label="Email" name="email" defaultValue="preview@example.com" readOnly />
-            <Input label="Phone" name="phone" defaultValue="Not collected" readOnly />
-            <Input label="Account role" name="role" defaultValue={account.title} readOnly />
+            <Input label="Name" name="name" value={user?.fullName ?? ''} readOnly />
+            <Input label="Email" name="email" value={user?.email ?? ''} readOnly />
+            <Input label="Phone" name="phone" value="Not collected" readOnly />
+            <Input label="Account role" name="role" value={account.title} readOnly />
           </div>
         </section>
         <section className="rounded-2xl border border-line bg-white p-5 shadow-card">

@@ -23,7 +23,7 @@ export default function Footer() {
             <li><Link to="/login" className="hover:text-white">Login</Link></li>
             <li><Link to="/register?role=contributor" className="hover:text-white">Join as a contributor</Link></li>
             <li><Link to="/register?role=seeker" className="hover:text-white">Join as a seeker</Link></li>
-            <li><Link to="/admin" className="hover:text-white">Admin preview</Link></li>
+            <li><Link to="/admin" className="hover:text-white">Admin</Link></li>
           </ul>
         </div>
         <div>

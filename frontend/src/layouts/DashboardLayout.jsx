@@ -1,16 +1,18 @@
 import { Menu } from 'lucide-react'
 import { Suspense, useState } from 'react'
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Outlet, useNavigate } from 'react-router-dom'
 import ConfirmationModal from '../components/ConfirmationModal'
 import LoadingState from '../components/LoadingState'
 import Sidebar from '../components/Sidebar'
+import { useAuth } from '../hooks/useAuth'
 import useHashScroll from '../hooks/useHashScroll'
 
 export default function DashboardLayout({ nav }) {
   const [open, setOpen] = useState(false)
   const [leaving, setLeaving] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
   const navigate = useNavigate()
-  const location = useLocation()
+  const { logout } = useAuth()
   useHashScroll()
 
   return (
@@ -29,11 +31,6 @@ export default function DashboardLayout({ nav }) {
           <p className="font-semibold text-navy">EasyTicket</p>
         </header>
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-          {location.state?.preview && (
-            <p className="mb-5 rounded-xl border border-line bg-white px-4 py-3 text-sm text-muted">
-              UI preview. No account was created and nothing was saved.
-            </p>
-          )}
           <Suspense fallback={<LoadingState />}>
             <Outlet />
           </Suspense>
@@ -41,13 +38,17 @@ export default function DashboardLayout({ nav }) {
       </div>
       <ConfirmationModal
         open={leaving}
-        title="Leave this preview?"
-        confirmLabel="Go to home"
+        title="Log out?"
+        confirmLabel={signingOut ? 'Signing out' : 'Log out'}
         cancelLabel="Stay"
         onClose={() => setLeaving(false)}
-        onConfirm={() => navigate('/')}
+        onConfirm={async () => {
+          setSigningOut(true)
+          await logout()
+          navigate('/')
+        }}
       >
-        Sign-out is not connected yet. This returns you to the EasyTicket home page.
+        This ends your session on this device. You will need to sign in again.
       </ConfirmationModal>
     </div>
   )
