@@ -1,15 +1,73 @@
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import EmptyState from '../components/EmptyState'
+import Button from '../components/Button'
 import AppLayout from '../layouts/AppLayout'
-import LandingPage from '../pages/LandingPage'
+import AuthLayout from '../layouts/AuthLayout'
+import DashboardLayout from '../layouts/DashboardLayout'
+import { adminNav, contributorNav, seekerNav } from './navigation'
+
+const LandingPage = lazy(() => import('../pages/LandingPage'))
+const LoginPage = lazy(() => import('../pages/LoginPage'))
+const RegisterPage = lazy(() => import('../pages/RegisterPage'))
+const JourneyResultsPage = lazy(() => import('../pages/JourneyResultsPage'))
+const MatchDetailsPage = lazy(() => import('../pages/MatchDetailsPage'))
+const NotificationsPage = lazy(() => import('../pages/NotificationsPage'))
+const ProfilePage = lazy(() => import('../pages/ProfilePage'))
+const ContributorDashboard = lazy(() => import('../pages/contributor/ContributorDashboard'))
+const IntentionFormPage = lazy(() => import('../pages/contributor/IntentionFormPage'))
+const MyJourneysPage = lazy(() => import('../pages/contributor/MyJourneysPage'))
+const MatchingActivityPage = lazy(() => import('../pages/contributor/MatchingActivityPage'))
+const SeekerDashboard = lazy(() => import('../pages/seeker/SeekerDashboard'))
+const MySearchesPage = lazy(() => import('../pages/seeker/MySearchesPage'))
+const MyRequestsPage = lazy(() => import('../pages/seeker/MyRequestsPage'))
+const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'))
+
+function MissingPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-16">
+      <EmptyState
+        title="Page not found"
+        description="That address is not part of the EasyTicket preview."
+        action={<Button to="/">Back to home</Button>}
+      />
+    </div>
+  )
+}
 
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<AppLayout />}>
-          <Route path="/" element={<LandingPage />} />
-        </Route>
-      </Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/journeys" element={<JourneyResultsPage />} />
+            <Route path="/journeys/:id" element={<MatchDetailsPage />} />
+          </Route>
+          <Route element={<AuthLayout />}>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+          </Route>
+          <Route element={<DashboardLayout nav={contributorNav} />}>
+            <Route path="/contributor" element={<ContributorDashboard />} />
+            <Route path="/contributor/intentions/new" element={<IntentionFormPage />} />
+            <Route path="/contributor/journeys" element={<MyJourneysPage />} />
+            <Route path="/contributor/activity" element={<MatchingActivityPage />} />
+            <Route path="/contributor/notifications" element={<NotificationsPage />} />
+            <Route path="/contributor/profile" element={<ProfilePage role="contributor" />} />
+          </Route>
+          <Route element={<DashboardLayout nav={seekerNav} />}>
+            <Route path="/seeker" element={<SeekerDashboard />} />
+            <Route path="/seeker/searches" element={<MySearchesPage />} />
+            <Route path="/seeker/requests" element={<MyRequestsPage />} />
+            <Route path="/seeker/notifications" element={<NotificationsPage />} />
+            <Route path="/seeker/profile" element={<ProfilePage role="seeker" />} />
+          </Route>
+          <Route element={<DashboardLayout nav={adminNav} />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+          </Route>
+          <Route path="*" element={<MissingPage />} />
+        </Routes>
     </BrowserRouter>
   )
 }
