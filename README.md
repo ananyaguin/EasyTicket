@@ -4,7 +4,7 @@ Smart Journey Discovery Platform.
 
 EasyTicket helps people who cannot travel submit their cancellation intentions and helps other travellers discover matching journey opportunities. The platform does not facilitate ticket resale or transfer between strangers. It matches cancellation intentions with journey searches and directs users to authorised railway booking channels for actual booking.
 
-Part 1 is the project foundation: a runnable frontend, a runnable API, and a health check. Authentication, dashboards, and matching are not included yet.
+Accounts, sign-in, and role-based dashboards are included. Cancellation intentions and journey matching are not.
 
 ## Technology stack
 
@@ -28,7 +28,8 @@ Part 1 is the project foundation: a runnable frontend, a runnable API, and a hea
 - Spring Security
 - Spring Validation
 - MySQL
-- JWT authentication is planned for a later part and is not wired in yet
+- Flyway
+- JWT authentication (jjwt) with server-side revocation
 
 **Testing**
 
@@ -134,7 +135,21 @@ cd backend
 mvn test
 ```
 
-Tests do not need a running MySQL database. Starting the application does.
+Tests use an in-memory H2 database and do not touch MySQL. Starting the application does need MySQL. Flyway creates `users` and `revoked_tokens` on startup and does not delete existing rows.
+
+Access tokens last 15 minutes unless `JWT_EXPIRATION` is changed. Send them as `Authorization: Bearer <token>`. The browser keeps the token in `sessionStorage`, or in `localStorage` when Remember me is checked. Either place is readable by scripts on the page, so a future cookie session would need CSRF protection. Passwords are not stored in the browser.
+
+## Initial admin
+
+Public registration accepts only `CONTRIBUTOR` and `SEEKER`. To create the first admin, export all three variables and start the API once:
+
+```bash
+export ADMIN_EMAIL=owner@example.com
+export ADMIN_PASSWORD='a-long-password'
+export ADMIN_FULL_NAME='Platform Owner'
+```
+
+The password must be 8 to 72 characters. If that email is already an admin, startup leaves it unchanged. If it belongs to another role, startup stops. Remove the three variables after the account exists. There is no public admin-creation endpoint.
 
 ## Frontend
 
