@@ -1,9 +1,23 @@
 spring:
   datasource:
-    url: jdbc:mysql://127.0.0.1:1/easyticket_db
-    username: test
-    password: test
+    url: jdbc:h2:mem:easyticket_auth;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
 
 app:
   cors:
     allowed-origins: http://localhost:5173
+  jwt:
+    secret: test-only-secret-that-is-at-least-32-bytes
+    expiration: PT15M
+  admin:
+    email:
+    password:
+    name:
