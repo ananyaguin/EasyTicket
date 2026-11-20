@@ -7,6 +7,7 @@ import java.util.Optional;
 
 import com.easyticket.entity.CancellationIntention;
 import com.easyticket.enums.IntentionStatus;
+import com.easyticket.enums.SearchStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -15,6 +16,12 @@ import org.springframework.data.repository.query.Param;
 public interface CancellationIntentionRepository extends JpaRepository<CancellationIntention, Long> {
 
     List<CancellationIntention> findByContributorIdOrderByCreatedAtDesc(Long contributorId);
+
+    List<CancellationIntention> findByContributorIdAndStatusAndJourneyDateGreaterThanEqualOrderByCreatedAtDesc(
+            Long contributorId,
+            IntentionStatus status,
+            LocalDate journeyDate
+    );
 
     Optional<CancellationIntention> findByIdAndContributorId(Long id, Long contributorId);
 
@@ -29,5 +36,26 @@ public interface CancellationIntentionRepository extends JpaRepository<Cancellat
             @Param("active") IntentionStatus active,
             @Param("today") LocalDate today,
             @Param("now") LocalDateTime now
+    );
+
+    @Query("""
+            select intention.id, count(search.id)
+            from CancellationIntention intention, JourneySearch search
+            where intention.contributor.id = :contributorId
+              and intention.status = :activeIntention
+              and intention.journeyDate >= :today
+              and search.status = :activeSearch
+              and search.journeyDate >= :today
+              and search.journeyDate = intention.journeyDate
+              and search.travelClass = intention.travelClass
+              and lower(trim(search.originStation)) = lower(trim(intention.originStation))
+              and lower(trim(search.destinationStation)) = lower(trim(intention.destinationStation))
+            group by intention.id
+            """)
+    List<Object[]> countActiveMatches(
+            @Param("contributorId") Long contributorId,
+            @Param("activeIntention") IntentionStatus activeIntention,
+            @Param("activeSearch") SearchStatus activeSearch,
+            @Param("today") LocalDate today
     );
 }

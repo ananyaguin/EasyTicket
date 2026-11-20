@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.easyticket.entity.JourneySearch;
+import com.easyticket.enums.IntentionStatus;
 import com.easyticket.enums.SearchStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -29,5 +30,26 @@ public interface JourneySearchRepository extends JpaRepository<JourneySearch, Lo
             @Param("active") SearchStatus active,
             @Param("today") LocalDate today,
             @Param("now") LocalDateTime now
+    );
+
+    @Query("""
+            select search, intention
+            from JourneySearch search, CancellationIntention intention
+            where search.seeker.id = :seekerId
+              and search.status = :activeSearch
+              and intention.status = :activeIntention
+              and search.journeyDate >= :today
+              and intention.journeyDate >= :today
+              and search.journeyDate = intention.journeyDate
+              and search.travelClass = intention.travelClass
+              and lower(trim(search.originStation)) = lower(trim(intention.originStation))
+              and lower(trim(search.destinationStation)) = lower(trim(intention.destinationStation))
+            order by search.createdAt desc, intention.createdAt desc
+            """)
+    List<Object[]> findActiveMatches(
+            @Param("seekerId") Long seekerId,
+            @Param("activeSearch") SearchStatus activeSearch,
+            @Param("activeIntention") IntentionStatus activeIntention,
+            @Param("today") LocalDate today
     );
 }

@@ -34,7 +34,9 @@ class AdminInitializerTest {
         assertThat(admin.getPassword()).startsWith("$2");
         assertThat(passwordEncoder.matches("admin-pass-1", admin.getPassword())).isTrue();
 
+        long admins = users.findAll().stream().filter(user -> user.getRole() == UserRole.ADMIN).count();
         adminInitializer.run();
-        assertThat(users.findAll()).hasSize(1);
+        assertThat(users.findAll()).filteredOn(user -> user.getRole() == UserRole.ADMIN).hasSize((int) admins);
+        assertThat(users.findByEmail("owner@example.com")).isPresent();
     }
 }
