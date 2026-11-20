@@ -11,14 +11,30 @@ export default function NotificationCard({ notification, onRead, to }) {
           <span className="text-xs text-muted">{notification.time}</span>
         </div>
         <p className="mt-1 text-sm leading-6 text-muted">{notification.body}</p>
-        <p className="mt-2 text-xs font-medium uppercase tracking-wide text-muted">{notification.category} · {notification.unread ? 'Unread' : 'Read'}</p>
+        {notification.note && <p className="mt-2 text-sm text-ink">{notification.note}</p>}
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted">{notification.category} · {notification.unread ? 'Unread' : 'Read'}</p>
+          {notification.unread && onRead && (
+            <button
+              type="button"
+              className="text-xs font-semibold text-accent"
+              onClick={(event) => {
+                event.preventDefault()
+                event.stopPropagation()
+                onRead(notification.id)
+              }}
+            >
+              Mark as read
+            </button>
+          )}
+        </div>
       </div>
     </div>
   )
 
   if (to) {
     return (
-      <Link to={to} className={`block ${className}`}>
+      <Link to={to} onClick={() => onRead?.(notification.id)} className={`block ${className}`}>
         {body}
       </Link>
     )

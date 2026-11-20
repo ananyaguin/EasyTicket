@@ -125,13 +125,6 @@ export const sampleRequests = [
   { id: 'request-3', route: 'Ahmedabad → Mumbai Central', date: '2026-12-21', travelClass: 'AC 3 Tier', status: 'Closed', seat: 'No' },
 ]
 
-export const sampleNotifications = [
-  { id: 'note-1', category: 'Matches', title: 'A sample match was recorded', body: 'A cancellation intention overlaps a sample search for Mumbai Central to New Delhi.', time: '2 hours ago', unread: true },
-  { id: 'note-2', category: 'Requests', title: 'Availability request noted', body: 'This preview request does not reserve a seat or contact a contributor.', time: 'Yesterday', unread: true },
-  { id: 'note-3', category: 'Account', title: 'Preview profile is ready', body: 'Account details stay on this device until sign-in is connected.', time: '2 days ago', unread: false },
-  { id: 'note-4', category: 'Matches', title: 'Intention status changed in the sample', body: 'One sample intention moved to under review. It is still not a confirmed seat.', time: '3 days ago', unread: false },
-]
-
 export const sampleUsers = [
   { id: 'user-1', label: 'Contributor sample 1', role: 'Contributor', status: 'Preview' },
   { id: 'user-2', label: 'Contributor sample 2', role: 'Contributor', status: 'Preview' },

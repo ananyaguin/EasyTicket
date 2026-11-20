@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Ban, CalendarClock, Route, Search } from 'lucide-react'
+import { Ban, Bell, CalendarClock, Route, Search } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Button from '../../components/Button'
 import EmptyState from '../../components/EmptyState'
 import LoadingState from '../../components/LoadingState'
@@ -7,11 +8,13 @@ import PageHeader from '../../components/PageHeader'
 import SearchCard from '../../components/SearchCard'
 import StatCard from '../../components/StatCard'
 import { useAuth } from '../../hooks/useAuth'
+import { useUnreadCount } from '../../hooks/useUnreadCount'
 import api, { apiError } from '../../services/api'
 import { countsFor, searchNotice } from '../../utils/searches'
 
 export default function SeekerDashboard() {
   const { user } = useAuth()
+  const unread = useUnreadCount()
   const [searches, setSearches] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -65,6 +68,9 @@ export default function SeekerDashboard() {
             <StatCard label="Active searches" value={String(counts.active)} hint="Journey date still open" icon={Route} />
             <StatCard label="Cancelled searches" value={String(counts.cancelled)} hint="Kept, not deleted" icon={Ban} />
             <StatCard label="Expired searches" value={String(counts.expired)} hint="Journey date has passed" icon={CalendarClock} />
+            <Link to="/seeker/notifications" className="block">
+              <StatCard label="Unread notifications" value={String(unread)} hint="Potential matches, not seats" icon={Bell} />
+            </Link>
           </div>
           <section className="mt-6 space-y-4">
             <h2 className="text-lg font-semibold text-navy">Recent searches</h2>

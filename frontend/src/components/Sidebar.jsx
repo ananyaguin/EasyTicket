@@ -33,7 +33,12 @@ export default function Sidebar({ items, open, onClose, onLogout }) {
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${isItemActive(item, location) ? 'bg-white/10 text-white' : 'text-white/75 hover:bg-white/5 hover:text-white'}`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
+                <span className="flex-1">{item.label}</span>
+                {item.badge > 0 && (
+                  <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1.5 text-[10px] font-semibold text-white">
+                    {item.badge > 9 ? '9+' : item.badge}
+                  </span>
+                )}
               </NavLink>
             )
           })}

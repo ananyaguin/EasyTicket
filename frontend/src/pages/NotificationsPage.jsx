@@ -1,60 +1,106 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Button from '../components/Button'
 import EmptyState from '../components/EmptyState'
+import LoadingState from '../components/LoadingState'
 import NotificationCard from '../components/NotificationCard'
 import PageHeader from '../components/PageHeader'
-import SampleNotice from '../components/SampleNotice'
-import { sampleNotifications } from '../data/sample'
+import { refreshNotifications } from '../hooks/useUnreadCount'
+import api, { apiError } from '../services/api'
+import { formatSubmitted } from '../utils/intentions'
 
-const categories = ['All', 'Matches', 'Requests', 'Account', 'Reminders']
+const inactiveNotice = 'This potential match is no longer active.'
 
 export default function NotificationsPage() {
-  const [items, setItems] = useState(sampleNotifications)
-  const [category, setCategory] = useState('All')
-  const visible = useMemo(
-    () => items.filter((item) => category === 'All' || item.category === category),
-    [items, category],
-  )
+  const [items, setItems] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  function load() {
+    setLoading(true)
+    setError('')
+    api.get('/api/notifications')
+      .then((response) => setItems(response.data))
+      .catch((requestError) => setError(apiError(requestError, 'Could not load notifications.')))
+      .finally(() => setLoading(false))
+  }
+
+  useEffect(() => {
+    let active = true
+    api.get('/api/notifications')
+      .then((response) => {
+        if (active) setItems(response.data)
+      })
+      .catch((requestError) => {
+        if (active) setError(apiError(requestError, 'Could not load notifications.'))
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   function markRead(id) {
-    setItems((current) => current.map((item) => (item.id === id ? { ...item, unread: false } : item)))
+    api.patch(`/api/notifications/${id}/read`)
+      .then((response) => {
+        setItems((current) => current.map((item) => (item.id === id ? response.data : item)))
+        refreshNotifications()
+      })
+      .catch((requestError) => setError(apiError(requestError, 'Could not update that notification.')))
   }
 
   function markAll() {
-    setItems((current) => current.map((item) => ({ ...item, unread: false })))
+    setBusy(true)
+    api.patch('/api/notifications/read-all')
+      .then(() => {
+        setItems((current) => current.map((item) => ({ ...item, read: true })))
+        refreshNotifications()
+      })
+      .catch((requestError) => setError(apiError(requestError, 'Could not update your notifications.')))
+      .finally(() => setBusy(false))
   }
 
   return (
     <div>
       <PageHeader
         title="Notifications"
-        description="Read and unread states update in this preview only."
-        action={<Button variant="outline" onClick={markAll}>Mark all as read</Button>}
+        description="A notification records that a potential match was found. It is not confirmed seat availability."
+        action={<Button variant="outline" onClick={markAll} disabled={busy || items.length === 0}>Mark all as read</Button>}
       />
-      <div className="mt-5">
-        <SampleNotice />
-      </div>
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
-        {categories.map((item) => (
-          <button
-            key={item}
-            type="button"
-            onClick={() => setCategory(item)}
-            className={`h-10 shrink-0 rounded-full px-4 text-sm font-medium ${category === item ? 'bg-navy text-white' : 'border border-line bg-white text-navy'}`}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-      <div className="mt-4 space-y-3">
-        {visible.length === 0 ? (
-          <EmptyState title="No notifications in this category" description="Reminders will appear here once that category has preview items." />
-        ) : (
-          visible.map((notification) => (
-            <NotificationCard key={notification.id} notification={notification} onRead={markRead} />
-          ))
-        )}
-      </div>
+      {loading && <div className="mt-5"><LoadingState label="Loading notifications" /></div>}
+      {error && (
+        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+          <p className="text-sm text-danger">{error}</p>
+          <Button className="mt-4" onClick={load}>Try again</Button>
+        </div>
+      )}
+      {!loading && !error && items.length === 0 && (
+        <div className="mt-5">
+          <EmptyState title="No notifications yet" description="When a new cancellation intention matches a journey search, both people see a notice here." />
+        </div>
+      )}
+      {!loading && !error && items.length > 0 && (
+        <div className="mt-5 space-y-3">
+          {items.map((item) => (
+            <NotificationCard
+              key={item.id}
+              to={item.href}
+              onRead={item.read ? undefined : markRead}
+              notification={{
+                id: item.id,
+                title: item.title,
+                body: item.message,
+                time: formatSubmitted(item.createdAt),
+                unread: !item.read,
+                category: 'Matches',
+                note: item.matchActive ? '' : inactiveNotice,
+              }}
+            />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

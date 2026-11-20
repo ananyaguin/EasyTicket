@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth'
 import { homeFor } from '../utils/roles'
 import Brand from './Brand'
 import Button from './Button'
+import NotificationBell from './NotificationBell'
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -49,6 +50,7 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
+          <NotificationBell />
           {accountLink}
         </div>
         <button
@@ -74,6 +76,9 @@ export default function Navbar() {
               </NavLink>
             )
           ))}
+          <div className="px-3 py-2">
+            <NotificationBell />
+          </div>
           <div className="grid gap-2 pt-2">
             {user ? <Button to={homeFor(user.role)} className="w-full">Dashboard</Button> : (
               <>

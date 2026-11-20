@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Ban, CalendarClock, Route, SquarePen } from 'lucide-react'
+import { Ban, Bell, CalendarClock, Route, SquarePen } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Button from '../../components/Button'
 import EmptyState from '../../components/EmptyState'
 import JourneyCard from '../../components/JourneyCard'
@@ -7,11 +8,13 @@ import LoadingState from '../../components/LoadingState'
 import PageHeader from '../../components/PageHeader'
 import StatCard from '../../components/StatCard'
 import { useAuth } from '../../hooks/useAuth'
+import { useUnreadCount } from '../../hooks/useUnreadCount'
 import api, { apiError } from '../../services/api'
 import { countsFor, seatNotice, toCard } from '../../utils/intentions'
 
 export default function ContributorDashboard() {
   const { user } = useAuth()
+  const unread = useUnreadCount()
   const [intentions, setIntentions] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -65,6 +68,9 @@ export default function ContributorDashboard() {
             <StatCard label="Active intentions" value={String(counts.active)} hint="Journey date still ahead" icon={Route} />
             <StatCard label="Withdrawn intentions" value={String(counts.withdrawn)} hint="Kept, not deleted" icon={Ban} />
             <StatCard label="Expired intentions" value={String(counts.expired)} hint="Journey date has passed" icon={CalendarClock} />
+            <Link to="/contributor/notifications" className="block">
+              <StatCard label="Unread notifications" value={String(unread)} hint="Potential matches, not seats" icon={Bell} />
+            </Link>
           </div>
           <section className="mt-6 space-y-4">
             <h2 className="text-lg font-semibold text-navy">Recent intentions</h2>
