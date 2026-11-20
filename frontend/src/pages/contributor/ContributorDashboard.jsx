@@ -1,44 +1,85 @@
-import { Bell, Route, SquarePen } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Ban, CalendarClock, Route, SquarePen } from 'lucide-react'
 import Button from '../../components/Button'
+import EmptyState from '../../components/EmptyState'
 import JourneyCard from '../../components/JourneyCard'
-import NotificationCard from '../../components/NotificationCard'
+import LoadingState from '../../components/LoadingState'
 import PageHeader from '../../components/PageHeader'
-import SampleNotice from '../../components/SampleNotice'
 import StatCard from '../../components/StatCard'
 import { useAuth } from '../../hooks/useAuth'
-import { contributorJourneys, contributorStats, sampleNotifications } from '../../data/sample'
+import api, { apiError } from '../../services/api'
+import { countsFor, seatNotice, toCard } from '../../utils/intentions'
 
 export default function ContributorDashboard() {
   const { user } = useAuth()
+  const [intentions, setIntentions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  function load() {
+    setLoading(true)
+    setError('')
+    api.get('/api/contributor/intentions')
+      .then((response) => setIntentions(response.data))
+      .catch((requestError) => setError(apiError(requestError, 'Could not load your intentions.')))
+      .finally(() => setLoading(false))
+  }
+
+  useEffect(() => {
+    let active = true
+    api.get('/api/contributor/intentions')
+      .then((response) => {
+        if (active) setIntentions(response.data)
+      })
+      .catch((requestError) => {
+        if (active) setError(apiError(requestError, 'Could not load your intentions.'))
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const counts = countsFor(intentions)
+
   return (
     <div>
       <PageHeader
         title={user ? `Welcome back, ${user.fullName}` : 'Welcome back'}
-        description="This is the contributor overview. Counts below come from the sample intentions on this page."
+        description={seatNotice}
         action={<Button to="/contributor/intentions/new">Submit cancellation intention</Button>}
       />
-      <div className="mt-5">
-        <SampleNotice />
-      </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-3">
-        <StatCard label="Total submitted intentions" value={String(contributorStats.submitted)} hint="Sample records" icon={SquarePen} />
-        <StatCard label="Active intentions" value={String(contributorStats.active)} hint="Not closed" icon={Route} />
-        <StatCard label="Matching activity" value={String(contributorStats.matching)} hint="Under review" icon={Bell} />
-      </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-navy">Recent journeys</h2>
-          {contributorJourneys.slice(0, 2).map((journey) => (
-            <JourneyCard key={journey.id} journey={journey} />
-          ))}
-        </section>
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-navy">Recent notifications</h2>
-          {sampleNotifications.slice(0, 3).map((notification) => (
-            <NotificationCard key={notification.id} notification={notification} to="/contributor/notifications" />
-          ))}
-        </section>
-      </div>
+      {loading && <div className="mt-5"><LoadingState label="Loading your intentions" /></div>}
+      {error && (
+        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+          <p className="text-sm text-danger">{error}</p>
+          <Button className="mt-4" onClick={load}>Try again</Button>
+        </div>
+      )}
+      {!loading && !error && (
+        <>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <StatCard label="Total intentions" value={String(counts.total)} hint="Saved to your account" icon={SquarePen} />
+            <StatCard label="Active intentions" value={String(counts.active)} hint="Journey date still ahead" icon={Route} />
+            <StatCard label="Withdrawn intentions" value={String(counts.withdrawn)} hint="Kept, not deleted" icon={Ban} />
+            <StatCard label="Expired intentions" value={String(counts.expired)} hint="Journey date has passed" icon={CalendarClock} />
+          </div>
+          <section className="mt-6 space-y-4">
+            <h2 className="text-lg font-semibold text-navy">Recent intentions</h2>
+            {intentions.length === 0 ? (
+              <EmptyState
+                title="No intentions yet"
+                description="When you record a journey you can no longer take, it will appear here."
+                action={<Button to="/contributor/intentions/new">Submit cancellation intention</Button>}
+              />
+            ) : intentions.slice(0, 3).map((intention) => (
+              <JourneyCard key={intention.id} journey={toCard(intention)} />
+            ))}
+          </section>
+        </>
+      )}
     </div>
   )
 }

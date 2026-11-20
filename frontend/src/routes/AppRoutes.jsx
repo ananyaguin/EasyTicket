@@ -17,6 +17,7 @@ const NotificationsPage = lazy(() => import('../pages/NotificationsPage'))
 const ProfilePage = lazy(() => import('../pages/ProfilePage'))
 const ContributorDashboard = lazy(() => import('../pages/contributor/ContributorDashboard'))
 const IntentionFormPage = lazy(() => import('../pages/contributor/IntentionFormPage'))
+const IntentionDetailPage = lazy(() => import('../pages/contributor/IntentionDetailPage'))
 const MyJourneysPage = lazy(() => import('../pages/contributor/MyJourneysPage'))
 const MatchingActivityPage = lazy(() => import('../pages/contributor/MatchingActivityPage'))
 const SeekerDashboard = lazy(() => import('../pages/seeker/SeekerDashboard'))
@@ -56,6 +57,7 @@ export default function AppRoutes() {
               <Route path="/contributor" element={<ContributorDashboard />} />
               <Route path="/contributor/intentions/new" element={<IntentionFormPage />} />
               <Route path="/contributor/journeys" element={<MyJourneysPage />} />
+              <Route path="/contributor/journeys/:id" element={<IntentionDetailPage />} />
               <Route path="/contributor/activity" element={<MatchingActivityPage />} />
               <Route path="/contributor/notifications" element={<NotificationsPage />} />
               <Route path="/contributor/profile" element={<ProfilePage role="contributor" />} />

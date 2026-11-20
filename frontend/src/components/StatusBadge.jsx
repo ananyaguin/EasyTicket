@@ -4,6 +4,9 @@ const tones = {
   'Request noted': 'bg-accent/10 text-navy',
   Closed: 'bg-canvas text-muted',
   Preview: 'bg-canvas text-muted',
+  Active: 'bg-success/10 text-success',
+  Withdrawn: 'bg-canvas text-muted',
+  Expired: 'bg-warning/20 text-[#8a5a10]',
 }
 
 export default function StatusBadge({ status }) {
