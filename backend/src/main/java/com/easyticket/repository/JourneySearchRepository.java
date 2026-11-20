@@ -9,6 +9,8 @@ import com.easyticket.entity.JourneySearch;
 import com.easyticket.enums.IntentionStatus;
 import com.easyticket.enums.SearchStatus;
 import com.easyticket.enums.TravelClass;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -52,6 +54,24 @@ public interface JourneySearchRepository extends JpaRepository<JourneySearch, Lo
             @Param("activeSearch") SearchStatus activeSearch,
             @Param("activeIntention") IntentionStatus activeIntention,
             @Param("today") LocalDate today
+    );
+
+    @Query("select search.status, count(search) from JourneySearch search group by search.status")
+    List<Object[]> countGroupedByStatus();
+
+    @Query("""
+            select search from JourneySearch search
+            where (:status is null or search.status = :status)
+              and (
+                :query is null
+                or lower(search.originStation) like lower(concat('%', :query, '%'))
+                or lower(search.destinationStation) like lower(concat('%', :query, '%'))
+              )
+            """)
+    Page<JourneySearch> searchForAdmin(
+            @Param("status") SearchStatus status,
+            @Param("query") String query,
+            Pageable pageable
     );
 
     @Query("""
