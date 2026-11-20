@@ -1,34 +1,69 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import Button from '../../components/Button'
+import EmptyState from '../../components/EmptyState'
+import LoadingState from '../../components/LoadingState'
 import PageHeader from '../../components/PageHeader'
-import SampleNotice from '../../components/SampleNotice'
-import { sampleSearches } from '../../data/sample'
+import SearchCard from '../../components/SearchCard'
+import api, { apiError } from '../../services/api'
+import { searchNotice } from '../../utils/searches'
 
 export default function MySearchesPage() {
+  const [searches, setSearches] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  function load() {
+    setLoading(true)
+    setError('')
+    api.get('/api/seeker/searches')
+      .then((response) => setSearches(response.data))
+      .catch((requestError) => setError(apiError(requestError, 'Could not load your searches.')))
+      .finally(() => setLoading(false))
+  }
+
+  useEffect(() => {
+    let active = true
+    api.get('/api/seeker/searches')
+      .then((response) => {
+        if (active) setSearches(response.data)
+      })
+      .catch((requestError) => {
+        if (active) setError(apiError(requestError, 'Could not load your searches.'))
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <div>
-      <PageHeader title="My searches" description="Sample searches. Each one opens the journey results layout." />
-      <div className="mt-5">
-        <SampleNotice />
-      </div>
-      <ul className="mt-4 space-y-3">
-        {sampleSearches.map((search) => {
-          const params = new URLSearchParams({
-            from: search.from,
-            to: search.to,
-            date: search.date,
-            class: search.travelClass,
-            passengers: search.passengers,
-          })
-          return (
-            <li key={search.id}>
-              <Link to={`/journeys?${params.toString()}`} className="block rounded-2xl border border-line bg-white px-5 py-4 shadow-card hover:border-accent/40">
-                <p className="font-semibold text-navy">{search.from} → {search.to}</p>
-                <p className="mt-1 text-sm text-muted">{search.date} · {search.travelClass} · {search.passengers} passengers</p>
-              </Link>
-            </li>
-          )
-        })}
-      </ul>
+      <PageHeader title="My searches" description={searchNotice} />
+      {loading && <div className="mt-5"><LoadingState label="Loading your searches" /></div>}
+      {error && (
+        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+          <p className="text-sm text-danger">{error}</p>
+          <Button className="mt-4" onClick={load}>Try again</Button>
+        </div>
+      )}
+      {!loading && !error && searches.length === 0 && (
+        <div className="mt-5">
+          <EmptyState
+            title="No searches yet"
+            description="Save a route and date when you want matching information later."
+            action={<Button to="/seeker/search">New search</Button>}
+          />
+        </div>
+      )}
+      {!loading && !error && searches.length > 0 && (
+        <div className="mt-5 space-y-4">
+          {searches.map((search) => (
+            <SearchCard key={search.id} search={search} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

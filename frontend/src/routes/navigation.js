@@ -19,6 +19,7 @@ export const contributorNav = [
 
 export const seekerNav = [
   { to: '/seeker', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/seeker/search', label: 'New Search', icon: SquarePen },
   { to: '/journeys', label: 'Browse Journeys', icon: Search },
   { to: '/seeker/searches', label: 'My Searches', icon: Route },
   { to: '/seeker/requests', label: 'My Requests', icon: ClipboardList },

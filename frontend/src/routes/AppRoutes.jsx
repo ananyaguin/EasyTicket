@@ -21,6 +21,8 @@ const IntentionDetailPage = lazy(() => import('../pages/contributor/IntentionDet
 const MyJourneysPage = lazy(() => import('../pages/contributor/MyJourneysPage'))
 const MatchingActivityPage = lazy(() => import('../pages/contributor/MatchingActivityPage'))
 const SeekerDashboard = lazy(() => import('../pages/seeker/SeekerDashboard'))
+const SearchFormPage = lazy(() => import('../pages/seeker/SearchFormPage'))
+const SearchDetailPage = lazy(() => import('../pages/seeker/SearchDetailPage'))
 const MySearchesPage = lazy(() => import('../pages/seeker/MySearchesPage'))
 const MyRequestsPage = lazy(() => import('../pages/seeker/MyRequestsPage'))
 const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'))
@@ -66,7 +68,9 @@ export default function AppRoutes() {
           <Route element={<ProtectedRoute role="SEEKER" />}>
             <Route element={<DashboardLayout nav={seekerNav} />}>
               <Route path="/seeker" element={<SeekerDashboard />} />
+              <Route path="/seeker/search" element={<SearchFormPage />} />
               <Route path="/seeker/searches" element={<MySearchesPage />} />
+              <Route path="/seeker/searches/:id" element={<SearchDetailPage />} />
               <Route path="/seeker/requests" element={<MyRequestsPage />} />
               <Route path="/seeker/notifications" element={<NotificationsPage />} />
               <Route path="/seeker/profile" element={<ProfilePage role="seeker" />} />

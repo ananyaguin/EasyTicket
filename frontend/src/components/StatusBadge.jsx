@@ -6,6 +6,7 @@ const tones = {
   Preview: 'bg-canvas text-muted',
   Active: 'bg-success/10 text-success',
   Withdrawn: 'bg-canvas text-muted',
+  Cancelled: 'bg-canvas text-muted',
   Expired: 'bg-warning/20 text-[#8a5a10]',
 }
 
