@@ -4,7 +4,7 @@ Smart Journey Discovery Platform.
 
 EasyTicket helps people who cannot travel submit their cancellation intentions and helps other travellers discover matching journey opportunities. The platform does not facilitate ticket resale or transfer between strangers. It matches cancellation intentions with journey searches and directs users to authorised railway booking channels for actual booking.
 
-Accounts, sign-in, role-based dashboards, and contributor cancellation intentions are included. Journey matching is not.
+Accounts, sign-in, role-based dashboards, contributor cancellation intentions, and seeker journey searches are included. Journey matching is not.
 
 ## Technology stack
 
@@ -135,9 +135,11 @@ cd backend
 mvn test
 ```
 
-Tests use an in-memory H2 database and do not touch MySQL. Starting the application does need MySQL. Flyway creates `users`, `revoked_tokens`, and `cancellation_intentions` on startup and does not delete existing rows.
+Tests use an in-memory H2 database and do not touch MySQL. Starting the application does need MySQL. Flyway creates `users`, `revoked_tokens`, `cancellation_intentions`, and `journey_searches` on startup and does not delete existing rows.
 
 A cancellation intention stays `ACTIVE` only while its journey date is still ahead. Before a contributor reads or withdraws intentions, and again every day at 00:05, one update marks `ACTIVE` rows whose journey date is before today as `EXPIRED`. Withdrawn rows are left as they are. An expired or withdrawn intention cannot be withdrawn again, and withdrawing never deletes the row. An intention is not a confirmed seat.
+
+A journey search stays `ACTIVE` on its journey date and afterwards only until that date passes. Before a seeker reads or cancels searches, and again every day at 00:05, one update marks `ACTIVE` rows whose journey date is before today as `EXPIRED`. Cancelled rows are left as they are. An expired or cancelled search cannot be cancelled again, and cancelling never deletes the row. A saved search is a request for matching information, not a confirmed seat.
 
 Access tokens last 15 minutes unless `JWT_EXPIRATION` is changed. Send them as `Authorization: Bearer <token>`. The browser keeps the token in `sessionStorage`, or in `localStorage` when Remember me is checked. Either place is readable by scripts on the page, so a future cookie session would need CSRF protection. Passwords are not stored in the browser.
 
