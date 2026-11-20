@@ -22,6 +22,7 @@ export const seekerNav = [
   { to: '/seeker/search', label: 'New Search', icon: SquarePen },
   { to: '/journeys', label: 'Browse Journeys', icon: Search },
   { to: '/seeker/searches', label: 'My Searches', icon: Route },
+  { to: '/seeker/matches', label: 'Matches', icon: ClipboardList },
   { to: '/seeker/requests', label: 'My Requests', icon: ClipboardList },
   { to: '/seeker/notifications', label: 'Notifications', icon: Bell },
   { to: '/seeker/profile', label: 'My Profile', icon: UserRound },

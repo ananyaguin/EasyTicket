@@ -24,6 +24,8 @@ const SeekerDashboard = lazy(() => import('../pages/seeker/SeekerDashboard'))
 const SearchFormPage = lazy(() => import('../pages/seeker/SearchFormPage'))
 const SearchDetailPage = lazy(() => import('../pages/seeker/SearchDetailPage'))
 const MySearchesPage = lazy(() => import('../pages/seeker/MySearchesPage'))
+const MatchesPage = lazy(() => import('../pages/seeker/MatchesPage'))
+const MatchDetailPage = lazy(() => import('../pages/seeker/MatchDetailPage'))
 const MyRequestsPage = lazy(() => import('../pages/seeker/MyRequestsPage'))
 const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'))
 
@@ -71,6 +73,8 @@ export default function AppRoutes() {
               <Route path="/seeker/search" element={<SearchFormPage />} />
               <Route path="/seeker/searches" element={<MySearchesPage />} />
               <Route path="/seeker/searches/:id" element={<SearchDetailPage />} />
+              <Route path="/seeker/matches" element={<MatchesPage />} />
+              <Route path="/seeker/matches/:id" element={<MatchDetailPage />} />
               <Route path="/seeker/requests" element={<MyRequestsPage />} />
               <Route path="/seeker/notifications" element={<NotificationsPage />} />
               <Route path="/seeker/profile" element={<ProfilePage role="seeker" />} />
