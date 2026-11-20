@@ -51,8 +51,8 @@ export default function DashboardLayout({ nav }) {
         onClose={() => setLeaving(false)}
         onConfirm={async () => {
           setSigningOut(true)
+          navigate('/', { replace: true })
           await logout()
-          navigate('/')
         }}
       >
         This ends your session on this device. You will need to sign in again.

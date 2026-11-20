@@ -21,8 +21,8 @@ const seekerBenefits = [
 ]
 
 const features = [
-  { title: 'Route search', text: 'Look across sample and, later, live intentions by station, date, and class.' },
-  { title: 'Clear statuses', text: 'Labels say intention noted, under review, or closed. They never say a seat is confirmed.' },
+  { title: 'Route search', text: 'A seeker saves a route, date, and class. Overlaps come from active cancellation intentions on that same journey.' },
+  { title: 'Clear statuses', text: 'Intentions are active, withdrawn, or expired. Searches are active, cancelled, or expired. None of these means a seat is confirmed.' },
   { title: 'Separate roles', text: 'Contributors record plans. Seekers search. Neither side exchanges a ticket.' },
   { title: 'Private by design', text: 'Match details omit the contributor’s name, phone, and email.' },
 ]

@@ -111,18 +111,6 @@ export const sampleJourneys = [
   },
 ]
 
-export const sampleSearches = [
-  { id: 'search-1', from: 'Mumbai Central', to: 'New Delhi', date: '2026-12-18', travelClass: 'AC 3 Tier', passengers: '1' },
-  { id: 'search-2', from: 'Bengaluru City', to: 'Chennai Central', date: '2026-12-20', travelClass: 'Sleeper', passengers: '2' },
-  { id: 'search-3', from: 'Howrah', to: 'New Delhi', date: '2026-12-18', travelClass: 'AC First', passengers: '1' },
-]
-
-export const sampleRequests = [
-  { id: 'request-1', route: 'Mumbai Central → New Delhi', date: '2026-12-18', travelClass: 'AC 3 Tier', status: 'Request noted', seat: 'No' },
-  { id: 'request-2', route: 'New Delhi → Howrah', date: '2026-12-18', travelClass: 'AC 2 Tier', status: 'Under review', seat: 'No' },
-  { id: 'request-3', route: 'Ahmedabad → Mumbai Central', date: '2026-12-21', travelClass: 'AC 3 Tier', status: 'Closed', seat: 'No' },
-]
-
 export function findJourney(id) {
   return sampleJourneys.find((journey) => journey.id === id)
 }
