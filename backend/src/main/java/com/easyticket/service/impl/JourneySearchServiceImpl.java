@@ -13,6 +13,7 @@ import com.easyticket.enums.TravelClass;
 import com.easyticket.exception.ApiException;
 import com.easyticket.repository.JourneySearchRepository;
 import com.easyticket.service.JourneySearchService;
+import com.easyticket.service.NotificationService;
 import com.easyticket.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -24,10 +25,16 @@ public class JourneySearchServiceImpl implements JourneySearchService {
 
     private final JourneySearchRepository searches;
     private final UserService userService;
+    private final NotificationService notifications;
 
-    public JourneySearchServiceImpl(JourneySearchRepository searches, UserService userService) {
+    public JourneySearchServiceImpl(
+            JourneySearchRepository searches,
+            UserService userService,
+            NotificationService notifications
+    ) {
         this.searches = searches;
         this.userService = userService;
+        this.notifications = notifications;
     }
 
     @Override
@@ -52,7 +59,9 @@ public class JourneySearchServiceImpl implements JourneySearchService {
         search.setJourneyDate(request.journeyDate());
         search.setTravelClass(travelClass);
         search.setStatus(SearchStatus.ACTIVE);
-        return SearchResponse.from(searches.save(search));
+        JourneySearch saved = searches.save(search);
+        notifications.afterNewSearch(saved.getId());
+        return SearchResponse.from(saved);
     }
 
     @Override

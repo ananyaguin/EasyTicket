@@ -15,6 +15,7 @@ import com.easyticket.enums.TravelClass;
 import com.easyticket.exception.ApiException;
 import com.easyticket.repository.CancellationIntentionRepository;
 import com.easyticket.service.CancellationIntentionService;
+import com.easyticket.service.NotificationService;
 import com.easyticket.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -26,10 +27,16 @@ public class CancellationIntentionServiceImpl implements CancellationIntentionSe
 
     private final CancellationIntentionRepository intentions;
     private final UserService userService;
+    private final NotificationService notifications;
 
-    public CancellationIntentionServiceImpl(CancellationIntentionRepository intentions, UserService userService) {
+    public CancellationIntentionServiceImpl(
+            CancellationIntentionRepository intentions,
+            UserService userService,
+            NotificationService notifications
+    ) {
         this.intentions = intentions;
         this.userService = userService;
+        this.notifications = notifications;
     }
 
     @Override
@@ -69,7 +76,9 @@ public class CancellationIntentionServiceImpl implements CancellationIntentionSe
         intention.setTicketStatus(ticketStatus);
         intention.setCancellationReason(reason);
         intention.setStatus(IntentionStatus.ACTIVE);
-        return IntentionResponse.from(intentions.save(intention));
+        CancellationIntention saved = intentions.save(intention);
+        notifications.afterNewIntention(saved.getId());
+        return IntentionResponse.from(saved);
     }
 
     @Override

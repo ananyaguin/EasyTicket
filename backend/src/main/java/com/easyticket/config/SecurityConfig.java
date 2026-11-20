@@ -58,6 +58,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/contributor/**").hasRole("CONTRIBUTOR")
                         .requestMatchers("/api/seeker/**").hasRole("SEEKER")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/notifications/**").hasAnyRole("CONTRIBUTOR", "SEEKER")
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

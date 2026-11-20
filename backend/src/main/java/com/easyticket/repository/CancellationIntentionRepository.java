@@ -8,6 +8,7 @@ import java.util.Optional;
 import com.easyticket.entity.CancellationIntention;
 import com.easyticket.enums.IntentionStatus;
 import com.easyticket.enums.SearchStatus;
+import com.easyticket.enums.TravelClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -56,6 +57,25 @@ public interface CancellationIntentionRepository extends JpaRepository<Cancellat
             @Param("contributorId") Long contributorId,
             @Param("activeIntention") IntentionStatus activeIntention,
             @Param("activeSearch") SearchStatus activeSearch,
+            @Param("today") LocalDate today
+    );
+
+    @Query("""
+            select intention
+            from CancellationIntention intention
+            where intention.status = :active
+              and intention.journeyDate >= :today
+              and intention.journeyDate = :journeyDate
+              and intention.travelClass = :travelClass
+              and lower(trim(intention.originStation)) = lower(trim(:origin))
+              and lower(trim(intention.destinationStation)) = lower(trim(:destination))
+            """)
+    List<CancellationIntention> findActiveMatchesForSearch(
+            @Param("origin") String origin,
+            @Param("destination") String destination,
+            @Param("journeyDate") LocalDate journeyDate,
+            @Param("travelClass") TravelClass travelClass,
+            @Param("active") IntentionStatus active,
             @Param("today") LocalDate today
     );
 }
