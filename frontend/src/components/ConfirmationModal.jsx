@@ -11,6 +11,7 @@ export default function ConfirmationModal({
   onConfirm,
   onClose,
   hideCancel = false,
+  confirmDisabled = false,
 }) {
   useEffect(() => {
     if (!open) return undefined
@@ -35,7 +36,7 @@ export default function ConfirmationModal({
               {cancelLabel}
             </Button>
           )}
-          <Button onClick={onConfirm}>{confirmLabel}</Button>
+          <Button onClick={onConfirm} disabled={confirmDisabled}>{confirmLabel}</Button>
         </div>
       </div>
     </div>,

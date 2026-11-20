@@ -111,8 +111,6 @@ export const sampleJourneys = [
   },
 ]
 
-export const contributorJourneys = sampleJourneys.slice(0, 4)
-
 export const sampleSearches = [
   { id: 'search-1', from: 'Mumbai Central', to: 'New Delhi', date: '2026-12-18', travelClass: 'AC 3 Tier', passengers: '1' },
   { id: 'search-2', from: 'Bengaluru City', to: 'Chennai Central', date: '2026-12-20', travelClass: 'Sleeper', passengers: '2' },
@@ -123,36 +121,6 @@ export const sampleRequests = [
   { id: 'request-1', route: 'Mumbai Central → New Delhi', date: '2026-12-18', travelClass: 'AC 3 Tier', status: 'Request noted', seat: 'No' },
   { id: 'request-2', route: 'New Delhi → Howrah', date: '2026-12-18', travelClass: 'AC 2 Tier', status: 'Under review', seat: 'No' },
   { id: 'request-3', route: 'Ahmedabad → Mumbai Central', date: '2026-12-21', travelClass: 'AC 3 Tier', status: 'Closed', seat: 'No' },
-]
-
-export const sampleUsers = [
-  { id: 'user-1', label: 'Contributor sample 1', role: 'Contributor', status: 'Preview' },
-  { id: 'user-2', label: 'Contributor sample 2', role: 'Contributor', status: 'Preview' },
-  { id: 'user-3', label: 'Seeker sample 1', role: 'Seeker', status: 'Preview' },
-  { id: 'user-4', label: 'Seeker sample 2', role: 'Seeker', status: 'Preview' },
-]
-
-export const sampleActivity = [
-  { id: 'act-1', when: 'Today, 09:40', event: 'Sample intention submitted', area: 'Contributor' },
-  { id: 'act-2', when: 'Today, 08:15', event: 'Sample route searched', area: 'Seeker' },
-  { id: 'act-3', when: 'Yesterday', event: 'Sample match opened', area: 'Matching' },
-  { id: 'act-4', when: 'Yesterday', event: 'Sample request noted', area: 'Requests' },
-]
-
-export const contributorStats = {
-  submitted: contributorJourneys.length,
-  active: contributorJourneys.filter((journey) => journey.status !== 'Closed').length,
-  matching: contributorJourneys.filter((journey) => journey.status === 'Under review').length,
-}
-
-export const adminStats = [
-  { label: 'Total users', value: '128', hint: 'Sample figure' },
-  { label: 'Contributors', value: '74', hint: 'Sample figure' },
-  { label: 'Seekers', value: '54', hint: 'Sample figure' },
-  { label: 'Cancellation intentions', value: '46', hint: 'Sample figure' },
-  { label: 'Search activity', value: '210', hint: 'Sample figure' },
-  { label: 'Matching activity', value: '18', hint: 'Sample figure' },
-  { label: 'Pending requests', value: '7', hint: 'Sample figure' },
 ]
 
 export function findJourney(id) {

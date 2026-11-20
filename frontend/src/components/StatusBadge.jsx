@@ -9,6 +9,8 @@ const tones = {
   Withdrawn: 'bg-canvas text-muted',
   Cancelled: 'bg-canvas text-muted',
   Expired: 'bg-warning/20 text-[#8a5a10]',
+  Enabled: 'bg-success/10 text-success',
+  Disabled: 'bg-canvas text-muted',
 }
 
 export default function StatusBadge({ status }) {

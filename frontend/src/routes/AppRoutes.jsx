@@ -28,6 +28,11 @@ const MatchesPage = lazy(() => import('../pages/seeker/MatchesPage'))
 const MatchDetailPage = lazy(() => import('../pages/seeker/MatchDetailPage'))
 const MyRequestsPage = lazy(() => import('../pages/seeker/MyRequestsPage'))
 const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'))
+const AdminUsersPage = lazy(() => import('../pages/admin/AdminUsersPage'))
+const AdminUserDetailPage = lazy(() => import('../pages/admin/AdminUserDetailPage'))
+const AdminIntentionsPage = lazy(() => import('../pages/admin/AdminIntentionsPage'))
+const AdminSearchesPage = lazy(() => import('../pages/admin/AdminSearchesPage'))
+const AdminAuditPage = lazy(() => import('../pages/admin/AdminAuditPage'))
 
 function MissingPage() {
   return (
@@ -83,6 +88,11 @@ export default function AppRoutes() {
           <Route element={<ProtectedRoute role="ADMIN" />}>
             <Route element={<DashboardLayout nav={adminNav} />}>
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/users" element={<AdminUsersPage />} />
+              <Route path="/admin/users/:id" element={<AdminUserDetailPage />} />
+              <Route path="/admin/intentions" element={<AdminIntentionsPage />} />
+              <Route path="/admin/searches" element={<AdminSearchesPage />} />
+              <Route path="/admin/audit-logs" element={<AdminAuditPage />} />
             </Route>
           </Route>
           <Route path="*" element={<MissingPage />} />

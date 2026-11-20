@@ -3,9 +3,11 @@ import {
   ClipboardList,
   LayoutDashboard,
   Route,
+  ScrollText,
   Search,
   SquarePen,
   UserRound,
+  Users,
 } from 'lucide-react'
 
 export const contributorNav = [
@@ -30,7 +32,8 @@ export const seekerNav = [
 
 export const adminNav = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/admin#users', label: 'Users', icon: UserRound },
-  { to: '/admin#intentions', label: 'Intentions', icon: SquarePen },
-  { to: '/admin#activity', label: 'Activity', icon: ClipboardList },
+  { to: '/admin/users', label: 'Users', icon: Users },
+  { to: '/admin/intentions', label: 'Intentions', icon: SquarePen },
+  { to: '/admin/searches', label: 'Searches', icon: Search },
+  { to: '/admin/audit-logs', label: 'Audit log', icon: ScrollText },
 ]

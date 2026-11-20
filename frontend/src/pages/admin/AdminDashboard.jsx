@@ -1,65 +1,75 @@
-import DataTable from '../../components/DataTable'
+import { useEffect, useState } from 'react'
+import LoadingState from '../../components/LoadingState'
 import PageHeader from '../../components/PageHeader'
-import SampleNotice from '../../components/SampleNotice'
 import StatCard from '../../components/StatCard'
-import StatusBadge from '../../components/StatusBadge'
-import { adminStats, contributorJourneys, sampleActivity, sampleUsers } from '../../data/sample'
+import Button from '../../components/Button'
+import api, { apiError } from '../../services/api'
+
+const stats = [
+  ['totalUsers', 'Total users', 'Registered accounts'],
+  ['contributors', 'Contributors', 'Role count'],
+  ['seekers', 'Seekers', 'Role count'],
+  ['activeIntentions', 'Active intentions', 'Journey date still ahead'],
+  ['withdrawnIntentions', 'Withdrawn intentions', 'Kept, not deleted'],
+  ['expiredIntentions', 'Expired intentions', 'Journey date has passed'],
+  ['activeSearches', 'Active searches', 'Journey date still open'],
+  ['cancelledSearches', 'Cancelled searches', 'Kept, not deleted'],
+  ['expiredSearches', 'Expired searches', 'Journey date has passed'],
+  ['totalNotifications', 'Notifications', 'Stored in-app notices'],
+  ['potentialMatches', 'Potential matches', 'Not confirmed seats'],
+]
 
 export default function AdminDashboard() {
+  const [counts, setCounts] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  function load() {
+    setLoading(true)
+    setError('')
+    api.get('/api/admin/stats')
+      .then((response) => setCounts(response.data))
+      .catch((requestError) => setError(apiError(requestError, 'Could not load the dashboard.')))
+      .finally(() => setLoading(false))
+  }
+
+  useEffect(() => {
+    let active = true
+    api.get('/api/admin/stats')
+      .then((response) => {
+        if (active) setCounts(response.data)
+      })
+      .catch((requestError) => {
+        if (active) setError(apiError(requestError, 'Could not load the dashboard.'))
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <div>
-      <PageHeader title="Admin overview" description="Management layout for the platform preview. Figures are sample counts, not a live report." />
-      <div className="mt-5">
-        <SampleNotice />
-      </div>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {adminStats.map((stat) => (
-          <StatCard key={stat.label} label={stat.label} value={stat.value} hint={stat.hint} />
-        ))}
-      </div>
-      <section id="users" className="mt-8">
-        <h2 className="text-lg font-semibold text-navy">Users</h2>
-        <div className="mt-3">
-          <DataTable
-            caption="Sample users"
-            columns={[
-              { key: 'label', header: 'Account', cell: (row) => row.label },
-              { key: 'role', header: 'Role', cell: (row) => row.role },
-              { key: 'status', header: 'Status', cell: (row) => <StatusBadge status={row.status} /> },
-            ]}
-            rows={sampleUsers}
-          />
+      <PageHeader
+        title="Admin overview"
+        description="These counts come from the database. A potential match is an overlap between an active intention and an active search, not a confirmed seat."
+      />
+      {loading && <div className="mt-5"><LoadingState label="Loading statistics" /></div>}
+      {error && (
+        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+          <p className="text-sm text-danger">{error}</p>
+          <Button className="mt-4" onClick={load}>Try again</Button>
         </div>
-      </section>
-      <section id="intentions" className="mt-8">
-        <h2 className="text-lg font-semibold text-navy">Cancellation intentions</h2>
-        <div className="mt-3">
-          <DataTable
-            caption="Sample cancellation intentions"
-            columns={[
-              { key: 'train', header: 'Train', cell: (row) => row.trainNumber },
-              { key: 'route', header: 'Route', cell: (row) => `${row.from} → ${row.to}` },
-              { key: 'class', header: 'Class', cell: (row) => row.travelClass },
-              { key: 'status', header: 'Status', cell: (row) => <StatusBadge status={row.status} /> },
-            ]}
-            rows={contributorJourneys}
-          />
+      )}
+      {counts && !error && (
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map(([key, label, hint]) => (
+            <StatCard key={key} label={label} value={String(counts[key])} hint={hint} />
+          ))}
         </div>
-      </section>
-      <section id="activity" className="mt-8">
-        <h2 className="text-lg font-semibold text-navy">Recent platform activity</h2>
-        <div className="mt-3">
-          <DataTable
-            caption="Sample platform activity"
-            columns={[
-              { key: 'when', header: 'When', cell: (row) => row.when },
-              { key: 'event', header: 'Event', cell: (row) => row.event },
-              { key: 'area', header: 'Area', cell: (row) => row.area },
-            ]}
-            rows={sampleActivity}
-          />
-        </div>
-      </section>
+      )}
     </div>
   )
 }
