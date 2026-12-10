@@ -3,14 +3,14 @@
 @theme {
   --color-navy: #14151b;
   --color-navy-soft: #1b1c22;
-  --color-accent: #b9ff38;
-  --color-lime-soft: #ddf4b5;
+  --color-accent: #b7e4a0;
+  --color-accent-soft: #ddf2d2;
   --color-canvas: #090a0e;
   --color-card: #202127;
   --color-ink: #ffffff;
   --color-muted: #92949e;
   --color-line: #2c2e36;
-  --color-success: #b9ff38;
+  --color-success: #b7e4a0;
   --color-warning: #e7a23b;
   --color-danger: #ff8a80;
   --shadow-card: 0 24px 60px rgb(0 0 0 / 0.35);

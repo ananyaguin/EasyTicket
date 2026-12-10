@@ -91,7 +91,7 @@ export default function DiscoverScreen() {
       <ClassPicker value={travelClass} onChange={setTravelClass} />
       {loading ? <Muted>Loading opportunities</Muted> : null}
       {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
-      {notice ? <Text style={{ color: colors.lime }}>{notice}</Text> : null}
+      {notice ? <Text style={{ color: colors.accent }}>{notice}</Text> : null}
       {!loading && results.length === 0 && (
         <>
           <Muted>No matching intention is on this account for that route.</Muted>
@@ -107,7 +107,7 @@ export default function DiscoverScreen() {
         <Card key={item.id || String(item.intentionId)} onPress={() => router.push(`/opportunity/${item.id || item.intentionId}`)}>
           <Text style={{ color: colors.text, fontSize: 18, fontWeight: '700' }}>{item.originStation} → {item.destinationStation}</Text>
           <Text style={{ color: colors.muted }}>{item.journeyDate} · {item.travelClass}{item.trainNumber ? ` · ${item.trainNumber}` : ''}</Text>
-          <Text style={{ color: colors.lime }}>{item.ticketStatus || (item.matchCount ? `${item.matchCount} overlapping searches` : 'Active intention')}</Text>
+          <Text style={{ color: colors.accent }}>{item.ticketStatus || (item.matchCount ? `${item.matchCount} overlapping searches` : 'Active intention')}</Text>
         </Card>
       ))}
     </Screen>

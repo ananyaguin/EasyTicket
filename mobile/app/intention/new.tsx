@@ -75,12 +75,12 @@ export default function NewIntentionScreen() {
           <ClassPicker value={travelClass} onChange={setTravelClass} />
           {ticketStatuses.map((item) => (
             <Pressable key={item} onPress={() => setTicketStatus(item)}>
-              <Text style={{ color: ticketStatus === item ? colors.lime : colors.text }}>{item}</Text>
+              <Text style={{ color: ticketStatus === item ? colors.accent : colors.text }}>{item}</Text>
             </Pressable>
           ))}
           {cancellationReasons.map((item) => (
             <Pressable key={item} onPress={() => setReason(item)}>
-              <Text style={{ color: reason === item ? colors.lime : colors.muted }}>{item}</Text>
+              <Text style={{ color: reason === item ? colors.accent : colors.muted }}>{item}</Text>
             </Pressable>
           ))}
           <Pressable onPress={() => setConfirmed((value) => !value)}>

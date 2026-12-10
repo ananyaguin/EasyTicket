@@ -53,7 +53,7 @@ export default function RegisterScreen() {
           <Pressable
             key={item.id}
             onPress={() => setRole(item.id)}
-            style={{ flex: 1, borderRadius: 16, padding: 14, backgroundColor: role === item.id ? colors.lime : colors.card }}
+            style={{ flex: 1, borderRadius: 16, padding: 14, backgroundColor: role === item.id ? colors.accent : colors.card }}
           >
             <Text style={{ textAlign: 'center', fontWeight: '700', color: role === item.id ? colors.canvas : colors.text }}>{item.label}</Text>
           </Pressable>
@@ -61,7 +61,7 @@ export default function RegisterScreen() {
       </View>
       {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
       <LimeButton label={busy ? 'Creating account' : 'Register'} onPress={submit} disabled={busy} />
-      <Link href="/login" style={{ color: colors.lime, fontWeight: '700' }}>Already have an account</Link>
+      <Link href="/login" style={{ color: colors.accent, fontWeight: '700' }}>Already have an account</Link>
     </Screen>
   )
 }

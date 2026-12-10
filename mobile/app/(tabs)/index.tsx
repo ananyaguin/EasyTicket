@@ -43,7 +43,7 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <Text style={{ color: colors.lime, fontWeight: '700', letterSpacing: 2, fontSize: 12 }}>EASYTICKET</Text>
+      <Text style={{ color: colors.accent, fontWeight: '700', letterSpacing: 2, fontSize: 12 }}>EASYTICKET</Text>
       <Title>Your next journey starts here.</Title>
       <Muted>Discover railway cancellation intentions and stay updated on matching travel opportunities.</Muted>
       <Field label="From" value={from} onChangeText={setFrom} placeholder="Mumbai Central" />
@@ -66,7 +66,7 @@ export default function HomeScreen() {
         >
           <Text style={{ color: colors.text, fontSize: 18, fontWeight: '700' }}>{item.originStation} → {item.destinationStation}</Text>
           <Text style={{ color: colors.muted }}>{item.journeyDate} · {item.travelClass}</Text>
-          <Text style={{ color: colors.lime }}>Cancellation intention, not a confirmed seat</Text>
+          <Text style={{ color: colors.accent }}>Cancellation intention, not a confirmed seat</Text>
         </Card>
       ))}
     </Screen>

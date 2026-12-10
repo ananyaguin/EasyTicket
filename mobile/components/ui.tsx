@@ -55,6 +55,7 @@ export function Field({
   keyboardType?: 'default' | 'email-address'
   error?: string
 }) {
+  const [focused, setFocused] = useState(false)
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -66,7 +67,9 @@ export function Field({
         secureTextEntry={secureTextEntry}
         keyboardType={keyboardType}
         autoCapitalize={keyboardType === 'email-address' ? 'none' : 'words'}
-        style={styles.input}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        style={[styles.input, focused && styles.inputFocus]}
       />
       {error ? <Text style={styles.error}>{error}</Text> : null}
     </View>
@@ -158,19 +161,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     fontSize: 16,
   },
+  inputFocus: { borderColor: colors.accent },
   error: { color: colors.danger, fontSize: 13 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderRadius: 999, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 14, paddingVertical: 10 },
-  chipOn: { backgroundColor: colors.lime, borderColor: colors.lime },
+  chipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   chipText: { color: colors.text, fontWeight: '600' },
   chipTextOn: { color: colors.canvas },
   button: {
     minHeight: 54,
     borderRadius: 999,
-    backgroundColor: colors.lime,
+    backgroundColor: colors.accent,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: colors.lime,
+    shadowColor: colors.accent,
     shadowOpacity: 0.35,
     shadowRadius: 16,
   },

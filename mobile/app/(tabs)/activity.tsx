@@ -47,7 +47,7 @@ export default function ActivityScreen() {
         <Card key={item.id} onPress={() => router.push(user?.role === 'CONTRIBUTOR' ? `/opportunity/${item.id}` : '/(tabs)/discover')}>
           <Text style={{ color: colors.text, fontSize: 18, fontWeight: '700' }}>{item.originStation} → {item.destinationStation}</Text>
           <Text style={{ color: colors.muted }}>{item.journeyDate} · {item.travelClass}</Text>
-          <Text style={{ color: colors.lime }}>{item.status}</Text>
+          <Text style={{ color: colors.accent }}>{item.status}</Text>
         </Card>
       ))}
     </Screen>

@@ -42,7 +42,7 @@ export default function OnboardingScreen() {
 
 const styles = StyleSheet.create({
   hero: { flex: 1, justifyContent: 'flex-end', gap: 16 },
-  kicker: { color: colors.lime, fontSize: 14, fontWeight: '700', letterSpacing: 2 },
+  kicker: { color: colors.accent, fontSize: 14, fontWeight: '700', letterSpacing: 2 },
   title: { color: colors.text, fontSize: 42, fontWeight: '700', letterSpacing: -1 },
   body: { color: colors.muted, fontSize: 17, lineHeight: 26 },
   actions: { gap: 12 },

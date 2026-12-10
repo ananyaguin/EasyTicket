@@ -42,7 +42,7 @@ export default function NotificationsScreen() {
       <Title>Notifications</Title>
       <Muted>A notice means a potential match was found. It is not confirmed seat availability.</Muted>
       <Pressable onPress={() => api('/api/notifications/read-all', { method: 'PATCH' }).then(load)}>
-        <Text style={{ color: colors.lime, fontWeight: '700' }}>Mark all as read</Text>
+        <Text style={{ color: colors.accent, fontWeight: '700' }}>Mark all as read</Text>
       </Pressable>
       {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
       {rows.length === 0 ? <Muted>No notifications yet.</Muted> : null}
@@ -51,7 +51,7 @@ export default function NotificationsScreen() {
           <Text style={{ color: colors.text, fontWeight: '700' }}>{item.title}</Text>
           <Text style={{ color: colors.muted }}>{item.message}</Text>
           {!item.matchActive ? <Text style={{ color: colors.text }}>This potential match is no longer active.</Text> : null}
-          <Text style={{ color: item.read ? colors.muted : colors.lime }}>{item.read ? 'Read' : 'Unread'}</Text>
+          <Text style={{ color: item.read ? colors.muted : colors.accent }}>{item.read ? 'Read' : 'Unread'}</Text>
         </Card>
       ))}
     </Screen>

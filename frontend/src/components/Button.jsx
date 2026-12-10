@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const variants = {
-  primary: 'bg-accent text-[#090A0E] shadow-[0_0_28px_rgb(185_255_56_/_0.22)] hover:bg-lime-soft',
+  primary: 'bg-accent text-[#090A0E] shadow-[0_0_28px_rgb(183_228_160_/_0.28)] hover:bg-accent-soft',
   secondary: 'bg-card text-ink hover:bg-navy-soft',
   outline: 'border border-line bg-transparent text-ink hover:border-accent',
   ghost: 'text-ink hover:bg-card',

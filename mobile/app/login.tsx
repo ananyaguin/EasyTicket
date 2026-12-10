@@ -34,7 +34,7 @@ export default function LoginScreen() {
       <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry placeholder="At least 8 characters" />
       {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null}
       <LimeButton label={busy ? 'Signing in' : 'Login'} onPress={submit} disabled={busy} />
-      <Link href="/register" style={{ color: colors.lime, fontWeight: '700' }}>Create an account</Link>
+      <Link href="/register" style={{ color: colors.accent, fontWeight: '700' }}>Create an account</Link>
     </Screen>
   )
 }
