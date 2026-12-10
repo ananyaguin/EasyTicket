@@ -4,8 +4,10 @@ import Button from '../../components/Button'
 import ConfirmationModal from '../../components/ConfirmationModal'
 import EmptyState from '../../components/EmptyState'
 import LoadingState from '../../components/LoadingState'
+import OpportunityCard from '../../components/OpportunityCard'
 import StatusBadge from '../../components/StatusBadge'
 import api, { apiError } from '../../services/api'
+import { matchNotice, statusLabel as matchStatus } from '../../utils/matches'
 import { formatSubmitted, searchNotice, statusLabel } from '../../utils/searches'
 
 function Fact({ label, value }) {
@@ -27,6 +29,9 @@ export default function SearchDetailPage() {
   const [confirming, setConfirming] = useState(false)
   const [cancelling, setCancelling] = useState(false)
   const [notice, setNotice] = useState(location.state?.saved ? 'Your search was saved.' : '')
+  const [matches, setMatches] = useState([])
+  const [matchesLoading, setMatchesLoading] = useState(true)
+  const [matchesError, setMatchesError] = useState('')
   const [requestId, setRequestId] = useState(id)
 
   if (requestId !== id) {
@@ -36,6 +41,9 @@ export default function SearchDetailPage() {
     setError('')
     setMissing(false)
     setNotice('')
+    setMatches([])
+    setMatchesLoading(true)
+    setMatchesError('')
   }
 
   useEffect(() => {
@@ -57,6 +65,37 @@ export default function SearchDetailPage() {
     }
   }, [id])
 
+  function loadMatches() {
+    setMatchesLoading(true)
+    setMatchesError('')
+    api.get('/api/seeker/matches')
+      .then((response) => {
+        const list = Array.isArray(response.data) ? response.data : []
+        setMatches(list.filter((item) => String(item.searchId) === String(id)))
+      })
+      .catch((requestError) => setMatchesError(apiError(requestError, 'Could not load matching intentions.')))
+      .finally(() => setMatchesLoading(false))
+  }
+
+  useEffect(() => {
+    let active = true
+    api.get('/api/seeker/matches')
+      .then((response) => {
+        if (!active) return
+        const list = Array.isArray(response.data) ? response.data : []
+        setMatches(list.filter((item) => String(item.searchId) === String(id)))
+      })
+      .catch((requestError) => {
+        if (active) setMatchesError(apiError(requestError, 'Could not load matching intentions.'))
+      })
+      .finally(() => {
+        if (active) setMatchesLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [id])
+
   async function cancel() {
     setCancelling(true)
     setError('')
@@ -65,6 +104,7 @@ export default function SearchDetailPage() {
       setSearch(response.data)
       setNotice('This search is cancelled. The record is kept.')
       setConfirming(false)
+      loadMatches()
     } catch (requestError) {
       setError(apiError(requestError, 'The search was not cancelled.'))
       setConfirming(false)
@@ -117,6 +157,37 @@ export default function SearchDetailPage() {
         {search.status === 'ACTIVE' && (
           <Button className="mt-5" variant="outline" onClick={() => setConfirming(true)}>Cancel search</Button>
         )}
+      </section>
+      <section className="mt-4 space-y-4">
+        <h2 className="text-lg font-semibold text-ink">Matching cancellation intentions</h2>
+        <p className="text-sm leading-6 text-muted">{matchNotice}</p>
+        {matchesLoading && <LoadingState label="Loading matching intentions" />}
+        {matchesError && (
+          <div className="rounded-2xl border border-line bg-card p-5">
+            <p className="text-sm text-danger">{matchesError}</p>
+            <Button className="mt-4" onClick={loadMatches}>Try again</Button>
+          </div>
+        )}
+        {!matchesLoading && !matchesError && matches.length === 0 && (
+          <EmptyState
+            title="No matching intention yet"
+            description="An active cancellation intention for this route, date, and class will appear here. It is not a confirmed seat."
+          />
+        )}
+        {!matchesLoading && !matchesError && matches.map((item) => (
+          <OpportunityCard
+            key={item.id}
+            origin={item.originStation}
+            destination={item.destinationStation}
+            date={item.journeyDate}
+            travelClass={item.travelClass}
+            trainNumber={item.trainNumber}
+            trainName={item.trainName}
+            badge={matchStatus(item.status)}
+            note={`${item.ticketStatus || 'Intention recorded'}${item.cancellationReason ? ` · ${item.cancellationReason}` : ''}. ${matchNotice}`}
+            to={`/seeker/matches/${item.id}`}
+          />
+        ))}
       </section>
       <section className="mt-4 rounded-2xl bg-navy p-5 text-white">
         <h2 className="text-lg font-semibold">Official booking</h2>

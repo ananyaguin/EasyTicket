@@ -5,11 +5,12 @@ import Button from '../../components/Button'
 import EmptyState from '../../components/EmptyState'
 import JourneyCard from '../../components/JourneyCard'
 import LoadingState from '../../components/LoadingState'
+import NotificationCard from '../../components/NotificationCard'
 import OpportunityCard from '../../components/OpportunityCard'
 import PageHeader from '../../components/PageHeader'
 import StatCard from '../../components/StatCard'
 import { useAuth } from '../../hooks/useAuth'
-import { useUnreadCount } from '../../hooks/useUnreadCount'
+import { refreshNotifications, useUnreadCount } from '../../hooks/useUnreadCount'
 import api, { apiError } from '../../services/api'
 import { countsFor, formatSubmitted, seatNotice, toCard } from '../../utils/intentions'
 import { matchNotice } from '../../utils/matches'
@@ -120,10 +121,25 @@ export default function ContributorDashboard() {
             {notes.length === 0 ? (
               <p className="text-sm text-muted">No notifications yet.</p>
             ) : notes.slice(0, 3).map((item) => (
-              <Link key={item.id} to={item.href} className="block rounded-2xl border border-line bg-card px-4 py-3 transition hover:border-accent/40">
-                <span className="block text-sm font-semibold text-ink">{item.title}</span>
-                <span className="mt-1 block text-xs text-muted">{formatSubmitted(item.createdAt)} · {item.read ? 'Read' : 'Unread'}</span>
-              </Link>
+              <NotificationCard
+                key={item.id}
+                to={item.href}
+                onRead={item.read ? undefined : (id) => {
+                  api.patch(`/api/notifications/${id}/read`).then((response) => {
+                    setNotes((current) => current.map((note) => (note.id === id ? response.data : note)))
+                    refreshNotifications()
+                  }).catch((requestError) => apiError(requestError, 'Could not update that notification.'))
+                }}
+                notification={{
+                  id: item.id,
+                  title: item.title,
+                  body: item.message,
+                  time: formatSubmitted(item.createdAt),
+                  unread: !item.read,
+                  category: 'Matches',
+                  note: item.matchActive ? '' : 'This potential match is no longer active.',
+                }}
+              />
             ))}
           </section>
           <section className="mt-6 space-y-4">

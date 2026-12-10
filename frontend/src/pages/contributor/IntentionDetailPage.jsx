@@ -7,6 +7,7 @@ import LoadingState from '../../components/LoadingState'
 import StatusBadge from '../../components/StatusBadge'
 import api, { apiError } from '../../services/api'
 import { formatSubmitted, seatNotice, statusLabel } from '../../utils/intentions'
+import { matchNotice } from '../../utils/matches'
 
 function Fact({ label, value }) {
   return (
@@ -27,6 +28,8 @@ export default function IntentionDetailPage() {
   const [confirming, setConfirming] = useState(false)
   const [withdrawing, setWithdrawing] = useState(false)
   const [notice, setNotice] = useState(location.state?.saved ? 'Your intention was saved.' : '')
+  const [overlap, setOverlap] = useState(null)
+  const [overlapError, setOverlapError] = useState('')
   const [requestId, setRequestId] = useState(id)
 
   if (requestId !== id) {
@@ -36,6 +39,8 @@ export default function IntentionDetailPage() {
     setError('')
     setMissing(false)
     setNotice('')
+    setOverlap(null)
+    setOverlapError('')
   }
 
   useEffect(() => {
@@ -57,6 +62,35 @@ export default function IntentionDetailPage() {
     }
   }, [id])
 
+  function loadOverlap() {
+    setOverlap(null)
+    setOverlapError('')
+    api.get('/api/contributor/matches')
+      .then((response) => {
+        const list = Array.isArray(response.data) ? response.data : []
+        const row = list.find((item) => String(item.intentionId) === String(id))
+        setOverlap(row ? row.matchCount : 0)
+      })
+      .catch((requestError) => setOverlapError(apiError(requestError, 'Could not load overlap counts.')))
+  }
+
+  useEffect(() => {
+    let active = true
+    api.get('/api/contributor/matches')
+      .then((response) => {
+        if (!active) return
+        const list = Array.isArray(response.data) ? response.data : []
+        const row = list.find((item) => String(item.intentionId) === String(id))
+        setOverlap(row ? row.matchCount : 0)
+      })
+      .catch((requestError) => {
+        if (active) setOverlapError(apiError(requestError, 'Could not load overlap counts.'))
+      })
+    return () => {
+      active = false
+    }
+  }, [id])
+
   async function withdraw() {
     setWithdrawing(true)
     setError('')
@@ -65,6 +99,7 @@ export default function IntentionDetailPage() {
       setIntention(response.data)
       setNotice('This intention is withdrawn. The record is kept.')
       setConfirming(false)
+      setOverlap(0)
     } catch (requestError) {
       setError(apiError(requestError, 'The intention was not withdrawn.'))
       setConfirming(false)
@@ -128,6 +163,24 @@ export default function IntentionDetailPage() {
         </div>
         {intention.status === 'ACTIVE' && (
           <Button className="mt-5" variant="outline" onClick={() => setConfirming(true)}>Withdraw intention</Button>
+        )}
+      </section>
+      <section className="mt-4 rounded-2xl border border-line bg-card p-5 shadow-card">
+        <h2 className="text-lg font-semibold text-ink">Saved searches that overlap</h2>
+        {overlapError && (
+          <div className="mt-3">
+            <p className="text-sm text-danger">{overlapError}</p>
+            <Button className="mt-4" onClick={loadOverlap}>Try again</Button>
+          </div>
+        )}
+        {!overlapError && overlap === null && <p className="mt-2 text-sm text-muted">Checking overlap…</p>}
+        {!overlapError && overlap !== null && (
+          <p className="mt-2 text-sm leading-6 text-muted">
+            {overlap === 0
+              ? 'No active saved searches overlap this intention yet.'
+              : `${overlap} saved search${overlap === 1 ? '' : 'es'} overlap${overlap === 1 ? 's' : ''} this intention. Seeker names are not shown.`}
+            {' '}{matchNotice}
+          </p>
         )}
       </section>
       <section className="mt-4 rounded-2xl bg-navy p-5 text-white">
