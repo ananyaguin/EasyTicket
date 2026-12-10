@@ -25,7 +25,7 @@ export default function Select({
         id={fieldId}
         name={name}
         aria-invalid={error ? 'true' : undefined}
-        className={`h-11 w-full rounded-xl border bg-white px-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 ${error ? 'border-danger' : 'border-line'}`}
+        className={`h-11 w-full rounded-xl border bg-card px-3 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 ${error ? 'border-danger' : 'border-line'}`}
         {...props}
       >
         {placeholder && <option value="">{placeholder}</option>}

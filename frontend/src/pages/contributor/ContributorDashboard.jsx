@@ -5,37 +5,56 @@ import Button from '../../components/Button'
 import EmptyState from '../../components/EmptyState'
 import JourneyCard from '../../components/JourneyCard'
 import LoadingState from '../../components/LoadingState'
+import OpportunityCard from '../../components/OpportunityCard'
 import PageHeader from '../../components/PageHeader'
 import StatCard from '../../components/StatCard'
 import { useAuth } from '../../hooks/useAuth'
 import { useUnreadCount } from '../../hooks/useUnreadCount'
 import api, { apiError } from '../../services/api'
-import { countsFor, seatNotice, toCard } from '../../utils/intentions'
+import { countsFor, formatSubmitted, seatNotice, toCard } from '../../utils/intentions'
+import { matchNotice } from '../../utils/matches'
 
 export default function ContributorDashboard() {
   const { user } = useAuth()
   const unread = useUnreadCount()
   const [intentions, setIntentions] = useState([])
+  const [matches, setMatches] = useState([])
+  const [notes, setNotes] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  function apply(intentionResponse, matchResponse, noteResponse) {
+    setIntentions(intentionResponse.data)
+    setMatches(matchResponse.data)
+    setNotes(noteResponse.data)
+  }
 
   function load() {
     setLoading(true)
     setError('')
-    api.get('/api/contributor/intentions')
-      .then((response) => setIntentions(response.data))
-      .catch((requestError) => setError(apiError(requestError, 'Could not load your intentions.')))
+    Promise.all([
+      api.get('/api/contributor/intentions'),
+      api.get('/api/contributor/matches'),
+      api.get('/api/notifications'),
+    ])
+      .then(([intentionResponse, matchResponse, noteResponse]) => apply(intentionResponse, matchResponse, noteResponse))
+      .catch((requestError) => setError(apiError(requestError, 'Could not load your overview.')))
       .finally(() => setLoading(false))
   }
 
   useEffect(() => {
     let active = true
-    api.get('/api/contributor/intentions')
-      .then((response) => {
-        if (active) setIntentions(response.data)
+    Promise.all([
+      api.get('/api/contributor/intentions'),
+      api.get('/api/contributor/matches'),
+      api.get('/api/notifications'),
+    ])
+      .then(([intentionResponse, matchResponse, noteResponse]) => {
+        if (!active) return
+        apply(intentionResponse, matchResponse, noteResponse)
       })
       .catch((requestError) => {
-        if (active) setError(apiError(requestError, 'Could not load your intentions.'))
+        if (active) setError(apiError(requestError, 'Could not load your overview.'))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -51,12 +70,12 @@ export default function ContributorDashboard() {
     <div>
       <PageHeader
         title={user ? `Welcome back, ${user.fullName}` : 'Welcome back'}
-        description={seatNotice}
+        description={`${seatNotice} This login records intentions. Journey searches need a seeker account.`}
         action={<Button to="/contributor/intentions/new">Submit cancellation intention</Button>}
       />
       {loading && <div className="mt-5"><LoadingState label="Loading your intentions" /></div>}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={load}>Try again</Button>
         </div>
@@ -72,15 +91,50 @@ export default function ContributorDashboard() {
               <StatCard label="Unread notifications" value={String(unread)} hint="Potential matches, not seats" icon={Bell} />
             </Link>
           </div>
+          <section className="mt-6 flex flex-wrap gap-3">
+            <Button to="/contributor/intentions/new">Record an intention</Button>
+            <Button variant="outline" to="/contributor/discover">Discover opportunities</Button>
+            <Button variant="outline" to="/contributor/notifications">Notifications</Button>
+          </section>
           <section className="mt-6 space-y-4">
-            <h2 className="text-lg font-semibold text-navy">Recent intentions</h2>
-            {intentions.length === 0 ? (
+            <h2 className="text-lg font-semibold text-ink">Matching opportunities</h2>
+            {matches.filter((item) => item.matchCount > 0).length === 0 ? (
+              <EmptyState title="No overlapping searches" description={matchNotice} action={<Button to="/contributor/activity">Open match activity</Button>} />
+            ) : matches.filter((item) => item.matchCount > 0).slice(0, 3).map((item) => (
+              <OpportunityCard
+                key={item.intentionId}
+                origin={item.originStation}
+                destination={item.destinationStation}
+                date={item.journeyDate}
+                travelClass={item.travelClass}
+                trainNumber={item.trainNumber}
+                trainName={item.trainName}
+                badge="Potential"
+                note={`${item.matchCount} saved search${item.matchCount === 1 ? '' : 'es'} overlap this intention. ${matchNotice}`}
+                to={`/contributor/journeys/${item.intentionId}`}
+              />
+            ))}
+          </section>
+          <section className="mt-6 space-y-3">
+            <h2 className="text-lg font-semibold text-ink">Recent notifications</h2>
+            {notes.length === 0 ? (
+              <p className="text-sm text-muted">No notifications yet.</p>
+            ) : notes.slice(0, 3).map((item) => (
+              <Link key={item.id} to={item.href} className="block rounded-2xl border border-line bg-card px-4 py-3 transition hover:border-accent/40">
+                <span className="block text-sm font-semibold text-ink">{item.title}</span>
+                <span className="mt-1 block text-xs text-muted">{formatSubmitted(item.createdAt)} · {item.read ? 'Read' : 'Unread'}</span>
+              </Link>
+            ))}
+          </section>
+          <section className="mt-6 space-y-4">
+            <h2 className="text-lg font-semibold text-ink">Active cancellation intentions</h2>
+            {intentions.filter((item) => item.status === 'ACTIVE').length === 0 ? (
               <EmptyState
-                title="No intentions yet"
+                title="No active intentions"
                 description="When you record a journey you can no longer take, it will appear here."
                 action={<Button to="/contributor/intentions/new">Submit cancellation intention</Button>}
               />
-            ) : intentions.slice(0, 3).map((intention) => (
+            ) : intentions.filter((item) => item.status === 'ACTIVE').slice(0, 3).map((intention) => (
               <JourneyCard key={intention.id} journey={toCard(intention)} />
             ))}
           </section>

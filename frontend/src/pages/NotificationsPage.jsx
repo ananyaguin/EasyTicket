@@ -71,7 +71,7 @@ export default function NotificationsPage() {
       />
       {loading && <div className="mt-5"><LoadingState label="Loading notifications" /></div>}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={load}>Try again</Button>
         </div>

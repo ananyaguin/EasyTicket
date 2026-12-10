@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <rect width="1600" height="900" fill="#090A0E"/>
+  <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1120 280) scale(520)">
+    <stop stop-color="#B9FF38" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#B9FF38" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g opacity="0.9">
+    <path d="M820 900 L1040 210" stroke="#2C2E36" stroke-width="3"/>
+    <path d="M980 900 L1120 210" stroke="#2C2E36" stroke-width="3"/>
+    <path d="M860 780 H1060" stroke="#3A3C46" stroke-width="2"/>
+    <path d="M900 620 H1110" stroke="#3A3C46" stroke-width="2"/>
+    <path d="M940 470 H1145" stroke="#3A3C46" stroke-width="2"/>
+    <path d="M975 340 H1170" stroke="#3A3C46" stroke-width="2"/>
+    <path d="M1005 240 H1190" stroke="#B9FF38" stroke-width="2" opacity="0.7"/>
+  </g>
+  <circle cx="1098" cy="214" r="7" fill="#B9FF38"/>
+  <circle cx="1098" cy="214" r="22" stroke="#B9FF38" stroke-opacity="0.35"/>
+</svg>

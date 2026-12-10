@@ -40,10 +40,10 @@ export default function MyJourneysPage() {
 
   return (
     <div>
-      <PageHeader title="My journeys" description={seatNotice} />
+      <PageHeader title="My cancellation intentions" description={seatNotice} />
       {loading && <div className="mt-5"><LoadingState label="Loading your journeys" /></div>}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={load}>Try again</Button>
         </div>

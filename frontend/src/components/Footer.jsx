@@ -7,14 +7,16 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Brand tone="light" />
-          <p className="mt-4 text-sm leading-6 text-white/70">Smart Journey Discovery Platform</p>
+          <p className="mt-4 text-sm leading-6 text-white/70">Cancellation intentions, matched to the journeys people are watching.</p>
         </div>
         <div>
           <h2 className="text-sm font-semibold">Explore</h2>
           <ul className="mt-3 space-y-2 text-sm text-white/70">
             <li><Link to="/" className="hover:text-white">Home</Link></li>
+            <li><Link to="/discover" className="hover:text-white">Discover</Link></li>
             <li><a href="/#how-it-works" className="hover:text-white">How It Works</a></li>
-            <li><Link to="/journeys" className="hover:text-white">Browse Journeys</Link></li>
+            <li><a href="/#faq" className="hover:text-white">FAQ</a></li>
+            <li><Link to="/about" className="hover:text-white">About</Link></li>
           </ul>
         </div>
         <div>

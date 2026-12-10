@@ -26,7 +26,7 @@ export default function Input({
           id={fieldId}
           name={name}
           aria-invalid={error ? 'true' : undefined}
-          className={`h-11 w-full rounded-xl border bg-white px-3.5 text-sm text-ink outline-none transition placeholder:text-muted/80 focus:border-accent focus:ring-2 focus:ring-accent/20 ${error ? 'border-danger' : 'border-line'} ${end ? 'pr-11' : ''} ${inputClassName}`}
+          className={`h-11 w-full rounded-xl border bg-card px-3.5 text-sm text-ink outline-none transition placeholder:text-muted/80 focus:border-accent focus:ring-2 focus:ring-accent/20 ${error ? 'border-danger' : 'border-line'} ${end ? 'pr-11' : ''} ${inputClassName}`}
           {...props}
         />
         {end && <div className="absolute inset-y-0 right-0 flex items-center pr-3">{end}</div>}

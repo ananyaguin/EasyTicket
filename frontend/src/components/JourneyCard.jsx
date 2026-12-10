@@ -4,7 +4,7 @@ import StatusBadge from './StatusBadge'
 function TimeBlock({ time, station, code, align = 'start' }) {
   return (
     <div className={align === 'end' ? 'sm:text-right' : ''}>
-      {time ? <p className="text-2xl font-semibold tracking-tight text-navy">{time}</p> : null}
+      {time ? <p className="text-2xl font-semibold tracking-tight text-ink">{time}</p> : null}
       <p className={time ? 'mt-1 text-sm font-medium text-ink' : 'text-sm font-medium text-ink'}>{station}</p>
       {code ? <p className="text-xs text-muted">{code}</p> : null}
     </div>
@@ -13,10 +13,10 @@ function TimeBlock({ time, station, code, align = 'start' }) {
 
 export default function JourneyCard({ journey }) {
   return (
-    <article className="rounded-2xl border border-line bg-white p-5 shadow-card">
+    <article className="rounded-2xl border border-line bg-card p-5 shadow-card">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-navy">{journey.trainName}</h2>
+          <h2 className="text-lg font-semibold text-ink">{journey.trainName}</h2>
           <p className="mt-1 text-sm text-muted">Train {journey.trainNumber}</p>
         </div>
         <div className="text-right">

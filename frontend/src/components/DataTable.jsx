@@ -1,6 +1,6 @@
 export default function DataTable({ columns, rows, caption }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-white shadow-card">
+    <div className="overflow-x-auto rounded-2xl border border-line bg-card shadow-card">
       <table className="min-w-full text-left text-sm">
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead className="bg-canvas text-xs font-medium uppercase tracking-wide text-muted">

@@ -85,7 +85,7 @@ export default function IntentionDetailPage() {
   }
   if (!intention) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-5">
+      <div className="rounded-2xl border border-line bg-card p-5">
         <p className="text-sm text-danger">{error || 'Could not load this intention.'}</p>
         <Button className="mt-4" to="/contributor/journeys">Back to my journeys</Button>
       </div>
@@ -97,16 +97,16 @@ export default function IntentionDetailPage() {
       <Link to="/contributor/journeys" className="text-sm font-medium text-accent">Back to my journeys</Link>
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight text-navy">{intention.trainName || 'Train name not provided'}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-ink">{intention.trainName || 'Train name not provided'}</h1>
           <p className="mt-1 text-sm text-muted">Train {intention.trainNumber}</p>
         </div>
         <StatusBadge status={statusLabel(intention.status)} />
       </div>
       <p className="mt-3 text-sm text-muted">{seatNotice}</p>
-      {notice && <p className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink">{notice}</p>}
+      {notice && <p className="mt-3 rounded-xl border border-line bg-card px-4 py-3 text-sm text-ink">{notice}</p>}
       {error && <p className="mt-3 text-sm text-danger">{error}</p>}
-      <section className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-card">
-        <h2 className="text-lg font-semibold text-navy">Journey details</h2>
+      <section className="mt-4 rounded-2xl border border-line bg-card p-5 shadow-card">
+        <h2 className="text-lg font-semibold text-ink">Journey details</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Fact label="From" value={intention.originStation} />
           <Fact label="To" value={intention.destinationStation} />
@@ -118,8 +118,8 @@ export default function IntentionDetailPage() {
           <Fact label="Updated" value={formatSubmitted(intention.updatedAt)} />
         </div>
       </section>
-      <section className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-card">
-        <h2 className="text-lg font-semibold text-navy">What you recorded</h2>
+      <section className="mt-4 rounded-2xl border border-line bg-card p-5 shadow-card">
+        <h2 className="text-lg font-semibold text-ink">What you recorded</h2>
         <p className="mt-2 text-sm leading-6 text-muted">Your name, phone number, and email are not shown on this record.</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Fact label="Ticket status" value={intention.ticketStatus} />

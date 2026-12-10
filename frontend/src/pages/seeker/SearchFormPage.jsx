@@ -83,7 +83,7 @@ export default function SearchFormPage() {
         title="New search"
         description="Save the journey you want to watch. This does not book a seat or contact a contributor."
       />
-      <form onSubmit={submit} noValidate className="mt-6 max-w-3xl space-y-4 rounded-2xl border border-line bg-white p-5 shadow-card">
+      <form onSubmit={submit} noValidate className="mt-6 max-w-3xl space-y-4 rounded-2xl border border-line bg-card p-5 shadow-card">
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Source station" name="from" value={values.from} onChange={update} error={errors.from} placeholder="Mumbai Central" />
           <Input label="Destination station" name="to" value={values.to} onChange={update} error={errors.to} placeholder="New Delhi" />

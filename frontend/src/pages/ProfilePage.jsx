@@ -26,8 +26,8 @@ export default function ProfilePage({ role }) {
     <div>
       <PageHeader title="My profile" description="These details come from your EasyTicket account." />
       <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <section className="rounded-2xl border border-line bg-white p-5 shadow-card">
-          <h2 className="text-lg font-semibold text-navy">Profile information</h2>
+        <section className="rounded-2xl border border-line bg-card p-5 shadow-card">
+          <h2 className="text-lg font-semibold text-ink">Profile information</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <Input label="Name" name="name" value={user?.fullName ?? ''} readOnly />
             <Input label="Email" name="email" value={user?.email ?? ''} readOnly />
@@ -35,13 +35,14 @@ export default function ProfilePage({ role }) {
             <Input label="Account role" name="role" value={account.title} readOnly />
           </div>
         </section>
-        <section className="rounded-2xl border border-line bg-white p-5 shadow-card">
-          <h2 className="text-lg font-semibold text-navy">Account role</h2>
+        <section className="rounded-2xl border border-line bg-card p-5 shadow-card">
+          <h2 className="text-lg font-semibold text-ink">Account role</h2>
           <p className="mt-2 text-sm leading-6 text-muted">{account.text}</p>
+          <p className="mt-3 text-sm leading-6 text-muted">This login has one role. EasyTicket cannot switch it to the other traveller experience until accounts can hold both.</p>
         </section>
       </div>
-      <section className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-card">
-        <h2 className="text-lg font-semibold text-navy">Account settings</h2>
+      <section className="mt-4 rounded-2xl border border-line bg-card p-5 shadow-card">
+        <h2 className="text-lg font-semibold text-ink">Account settings</h2>
         <label className="mt-4 flex items-center gap-3 text-sm text-ink">
           <input type="checkbox" checked={updates} onChange={(event) => setUpdates(event.target.checked)} className="h-4 w-4 accent-accent" />
           Show product updates in this preview

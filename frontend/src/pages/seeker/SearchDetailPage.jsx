@@ -85,7 +85,7 @@ export default function SearchDetailPage() {
   }
   if (!search) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-5">
+      <div className="rounded-2xl border border-line bg-card p-5">
         <p className="text-sm text-danger">{error || 'Could not load this search.'}</p>
         <Button className="mt-4" to="/seeker/searches">Back to my searches</Button>
       </div>
@@ -96,14 +96,14 @@ export default function SearchDetailPage() {
     <div>
       <Link to="/seeker/searches" className="text-sm font-medium text-accent">Back to my searches</Link>
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy">{search.originStation} → {search.destinationStation}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">{search.originStation} → {search.destinationStation}</h1>
         <StatusBadge status={statusLabel(search.status)} />
       </div>
       <p className="mt-3 text-sm text-muted">{searchNotice}</p>
-      {notice && <p className="mt-3 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink">{notice}</p>}
+      {notice && <p className="mt-3 rounded-xl border border-line bg-card px-4 py-3 text-sm text-ink">{notice}</p>}
       {error && <p className="mt-3 text-sm text-danger">{error}</p>}
-      <section className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-card">
-        <h2 className="text-lg font-semibold text-navy">Search details</h2>
+      <section className="mt-4 rounded-2xl border border-line bg-card p-5 shadow-card">
+        <h2 className="text-lg font-semibold text-ink">Search details</h2>
         <p className="mt-2 text-sm leading-6 text-muted">Your name, phone number, and email are not shown on this record. Contributor contact details are not included.</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Fact label="From" value={search.originStation} />

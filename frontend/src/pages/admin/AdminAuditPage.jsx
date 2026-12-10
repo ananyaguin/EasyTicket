@@ -51,7 +51,7 @@ export default function AdminAuditPage() {
       <PageHeader title="Audit log" description="Administrative changes are recorded here and cannot be edited or deleted from the application." />
       {loading && <div className="mt-5"><LoadingState label="Loading audit log" /></div>}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={load}>Try again</Button>
         </div>

@@ -120,7 +120,7 @@ export default function AdminIntentionsPage() {
       </form>
       {loading && <div className="mt-5"><LoadingState label="Loading intentions" /></div>}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={() => load()}>Try again</Button>
         </div>
@@ -154,8 +154,8 @@ export default function AdminIntentionsPage() {
       )}
       {detailError && <p className="mt-4 text-sm text-danger">{detailError}</p>}
       {selected && (
-        <section className="mt-5 rounded-2xl border border-line bg-white p-5">
-          <h2 className="text-lg font-semibold text-navy">{selected.originStation} → {selected.destinationStation}</h2>
+        <section className="mt-5 rounded-2xl border border-line bg-card p-5">
+          <h2 className="text-lg font-semibold text-ink">{selected.originStation} → {selected.destinationStation}</h2>
           {notice && <p className="mt-2 text-sm text-success">{notice}</p>}
           <p className="mt-2 text-sm text-muted">This is a cancellation intention, not a confirmed seat. Contributor contact details are not shown.</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">

@@ -108,13 +108,13 @@ export default function AdminUserDetailPage() {
         </div>
       )}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={load}>Try again</Button>
         </div>
       )}
       {user && !error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           {notice && <p className="mb-4 text-sm text-success">{notice}</p>}
           <div className="grid gap-4 sm:grid-cols-2">
             <Fact label="Email" value={user.email} />

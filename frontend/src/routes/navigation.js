@@ -12,22 +12,20 @@ import {
 
 export const contributorNav = [
   { to: '/contributor', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/contributor/intentions/new', label: 'Submit Cancellation Intention', icon: SquarePen },
-  { to: '/contributor/journeys', label: 'My Journeys', icon: Route },
-  { to: '/contributor/activity', label: 'Matching Activity', icon: ClipboardList },
+  { to: '/contributor/discover', label: 'Discover Opportunities', icon: Search },
+  { to: '/contributor/journeys', label: 'My Cancellation Intentions', icon: Route },
+  { to: '/contributor/activity', label: 'Match activity', icon: ClipboardList },
   { to: '/contributor/notifications', label: 'Notifications', icon: Bell },
-  { to: '/contributor/profile', label: 'My Profile', icon: UserRound },
+  { to: '/contributor/profile', label: 'Profile', icon: UserRound },
 ]
 
 export const seekerNav = [
   { to: '/seeker', label: 'Overview', icon: LayoutDashboard, end: true },
-  { to: '/seeker/search', label: 'New Search', icon: SquarePen },
-  { to: '/journeys', label: 'Browse Journeys', icon: Search },
-  { to: '/seeker/searches', label: 'My Searches', icon: Route },
-  { to: '/seeker/matches', label: 'Matches', icon: ClipboardList },
-  { to: '/seeker/requests', label: 'My Requests', icon: ClipboardList },
+  { to: '/seeker/discover', label: 'Discover Opportunities', icon: Search },
+  { to: '/seeker/searches', label: 'My Journey Searches', icon: Route },
+  { to: '/seeker/matches', label: 'Match activity', icon: ClipboardList },
   { to: '/seeker/notifications', label: 'Notifications', icon: Bell },
-  { to: '/seeker/profile', label: 'My Profile', icon: UserRound },
+  { to: '/seeker/profile', label: 'Profile', icon: UserRound },
 ]
 
 export const adminNav = [

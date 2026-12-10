@@ -51,7 +51,7 @@ export default function LoginPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight text-navy">Login</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Login</h1>
       <p className="mt-2 text-sm leading-6 text-muted">Use the email and password for your EasyTicket account.</p>
       <form onSubmit={submit} noValidate className="mt-8 space-y-4">
         <Input label="Email" name="email" type="email" autoComplete="email" value={values.email} onChange={update} error={errors.email} />
@@ -79,7 +79,7 @@ export default function LoginPage() {
           </button>
         </div>
         {forgot && (
-          <p className="rounded-xl bg-white px-3 py-2 text-sm text-muted">
+          <p className="rounded-xl bg-card px-3 py-2 text-sm text-muted">
             Password reset is not available yet.
           </p>
         )}
@@ -87,7 +87,7 @@ export default function LoginPage() {
         <Button type="submit" className="w-full" disabled={submitting}>{submitting ? 'Signing in' : 'Login'}</Button>
       </form>
       <p className="mt-6 text-sm text-muted">
-        New to EasyTicket? <Link to="/register" className="font-semibold text-navy">Create an account</Link>
+        New to EasyTicket? <Link to="/register" className="font-semibold text-ink">Create an account</Link>
       </p>
     </div>
   )

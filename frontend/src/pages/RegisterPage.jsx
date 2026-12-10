@@ -76,7 +76,7 @@ export default function RegisterPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight text-navy">Create your account</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-ink">Create your account</h1>
       <p className="mt-2 text-sm leading-6 text-muted">Choose a role. Your account is saved and you are signed in.</p>
       <form onSubmit={submit} noValidate className="mt-8 space-y-4">
         <Input label="Full name" name="name" autoComplete="name" value={values.name} onChange={update} error={errors.name} />
@@ -90,7 +90,7 @@ export default function RegisterPage() {
             {roles.map((role) => {
               const selected = values.accountType === role.value
               return (
-                <label key={role.value} className={`cursor-pointer rounded-2xl border bg-white p-4 ${selected ? 'border-accent ring-2 ring-accent/20' : 'border-line'}`}>
+                <label key={role.value} className={`cursor-pointer rounded-2xl border bg-card p-4 ${selected ? 'border-accent ring-2 ring-accent/20' : 'border-line'}`}>
                   <span className="flex items-center gap-2">
                     <input
                       type="radio"
@@ -100,7 +100,7 @@ export default function RegisterPage() {
                       onChange={update}
                       className="h-4 w-4 accent-accent"
                     />
-                    <span className="text-sm font-semibold text-navy">{role.title}</span>
+                    <span className="text-sm font-semibold text-ink">{role.title}</span>
                   </span>
                   <span className="mt-2 block pl-6 text-sm leading-6 text-muted">{role.text}</span>
                 </label>
@@ -113,7 +113,7 @@ export default function RegisterPage() {
         <Button type="submit" className="w-full" disabled={submitting}>{submitting ? 'Creating account' : 'Create account'}</Button>
       </form>
       <p className="mt-6 text-sm text-muted">
-        Already have an account? <Link to="/login" className="font-semibold text-navy">Login</Link>
+        Already have an account? <Link to="/login" className="font-semibold text-ink">Login</Link>
       </p>
     </div>
   )

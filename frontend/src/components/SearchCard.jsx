@@ -4,10 +4,10 @@ import { formatSubmitted, searchNotice, statusLabel } from '../utils/searches'
 
 export default function SearchCard({ search }) {
   return (
-    <article className="rounded-2xl border border-line bg-white p-5 shadow-card">
+    <article className="rounded-2xl border border-line bg-card p-5 shadow-card">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-navy">{search.originStation} → {search.destinationStation}</h2>
+          <h2 className="text-lg font-semibold text-ink">{search.originStation} → {search.destinationStation}</h2>
           <p className="mt-1 text-sm text-muted">{search.journeyDate} · {search.travelClass}</p>
         </div>
         <StatusBadge status={statusLabel(search.status)} />

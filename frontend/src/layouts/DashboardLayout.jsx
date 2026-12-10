@@ -23,25 +23,25 @@ export default function DashboardLayout({ nav }) {
     <div className="min-h-screen bg-canvas">
       <Sidebar items={items} open={open} onClose={() => setOpen(false)} onLogout={() => setLeaving(true)} />
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-white/95 px-4 backdrop-blur">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-canvas/80 px-4 backdrop-blur-xl">
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line text-navy lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line text-ink lg:hidden"
             aria-label="Open menu"
             onClick={() => setOpen(true)}
           >
             <Menu className="h-5 w-5" />
           </button>
-          <p className="font-semibold text-navy lg:hidden">EasyTicket</p>
+          <p className="font-semibold text-ink lg:hidden">EasyTicket</p>
           <div className="ml-auto">
             <NotificationBell />
           </div>
         </header>
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main" className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
           <Suspense fallback={<LoadingState />}>
             <Outlet />
           </Suspense>
-        </div>
+        </main>
       </div>
       <ConfirmationModal
         open={leaving}

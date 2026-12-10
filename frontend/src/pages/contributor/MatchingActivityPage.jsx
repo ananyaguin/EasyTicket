@@ -42,7 +42,7 @@ export default function MatchingActivityPage() {
       <PageHeader title="Matching activity" description={matchNotice} />
       {loading && <div className="mt-5"><LoadingState label="Loading matching activity" /></div>}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={load}>Try again</Button>
         </div>
@@ -59,13 +59,13 @@ export default function MatchingActivityPage() {
       {!loading && !error && rows.length > 0 && (
         <div className="mt-5 space-y-4">
           {rows.map((row) => (
-            <article key={row.intentionId} className="rounded-2xl border border-line bg-white p-5 shadow-card">
+            <article key={row.intentionId} className="rounded-2xl border border-line bg-card p-5 shadow-card">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-lg font-semibold text-navy">{row.originStation} → {row.destinationStation}</h2>
+                  <h2 className="text-lg font-semibold text-ink">{row.originStation} → {row.destinationStation}</h2>
                   <p className="mt-1 text-sm text-muted">{row.journeyDate} · {row.travelClass} · Train {row.trainNumber}</p>
                 </div>
-                <p className="text-sm font-semibold text-navy">{row.matchCount} potential {row.matchCount === 1 ? 'match' : 'matches'}</p>
+                <p className="text-sm font-semibold text-ink">{row.matchCount} potential {row.matchCount === 1 ? 'match' : 'matches'}</p>
               </div>
               <p className="mt-3 text-xs text-muted">{matchNotice} Seeker names and contact details are not shown.</p>
               <div className="mt-4 flex justify-end border-t border-line pt-4">

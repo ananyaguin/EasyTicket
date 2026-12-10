@@ -4,38 +4,58 @@ import { Link } from 'react-router-dom'
 import Button from '../../components/Button'
 import EmptyState from '../../components/EmptyState'
 import LoadingState from '../../components/LoadingState'
+import OpportunityCard from '../../components/OpportunityCard'
 import PageHeader from '../../components/PageHeader'
 import SearchCard from '../../components/SearchCard'
 import StatCard from '../../components/StatCard'
 import { useAuth } from '../../hooks/useAuth'
 import { useUnreadCount } from '../../hooks/useUnreadCount'
 import api, { apiError } from '../../services/api'
+import { formatSubmitted } from '../../utils/intentions'
+import { matchNotice, statusLabel } from '../../utils/matches'
 import { countsFor, searchNotice } from '../../utils/searches'
 
 export default function SeekerDashboard() {
   const { user } = useAuth()
   const unread = useUnreadCount()
   const [searches, setSearches] = useState([])
+  const [matches, setMatches] = useState([])
+  const [notes, setNotes] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  function apply(searchResponse, matchResponse, noteResponse) {
+    setSearches(searchResponse.data)
+    setMatches(matchResponse.data)
+    setNotes(noteResponse.data)
+  }
 
   function load() {
     setLoading(true)
     setError('')
-    api.get('/api/seeker/searches')
-      .then((response) => setSearches(response.data))
-      .catch((requestError) => setError(apiError(requestError, 'Could not load your searches.')))
+    Promise.all([
+      api.get('/api/seeker/searches'),
+      api.get('/api/seeker/matches'),
+      api.get('/api/notifications'),
+    ])
+      .then(([searchResponse, matchResponse, noteResponse]) => apply(searchResponse, matchResponse, noteResponse))
+      .catch((requestError) => setError(apiError(requestError, 'Could not load your overview.')))
       .finally(() => setLoading(false))
   }
 
   useEffect(() => {
     let active = true
-    api.get('/api/seeker/searches')
-      .then((response) => {
-        if (active) setSearches(response.data)
+    Promise.all([
+      api.get('/api/seeker/searches'),
+      api.get('/api/seeker/matches'),
+      api.get('/api/notifications'),
+    ])
+      .then(([searchResponse, matchResponse, noteResponse]) => {
+        if (!active) return
+        apply(searchResponse, matchResponse, noteResponse)
       })
       .catch((requestError) => {
-        if (active) setError(apiError(requestError, 'Could not load your searches.'))
+        if (active) setError(apiError(requestError, 'Could not load your overview.'))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -51,12 +71,12 @@ export default function SeekerDashboard() {
     <div>
       <PageHeader
         title={user ? `Welcome back, ${user.fullName}` : 'Welcome back'}
-        description={searchNotice}
-        action={<Button to="/seeker/search">New search</Button>}
+        description={`${searchNotice} This login saves searches. Cancellation intentions need a contributor account.`}
+        action={<Button to="/seeker/discover">Discover opportunities</Button>}
       />
       {loading && <div className="mt-5"><LoadingState label="Loading your searches" /></div>}
       {error && (
-        <div className="mt-5 rounded-2xl border border-line bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-line bg-card p-5">
           <p className="text-sm text-danger">{error}</p>
           <Button className="mt-4" onClick={load}>Try again</Button>
         </div>
@@ -72,8 +92,43 @@ export default function SeekerDashboard() {
               <StatCard label="Unread notifications" value={String(unread)} hint="Potential matches, not seats" icon={Bell} />
             </Link>
           </div>
+          <section className="mt-6 flex flex-wrap gap-3">
+            <Button to="/seeker/discover">Discover opportunities</Button>
+            <Button variant="outline" to="/seeker/search">Save a search</Button>
+            <Button variant="outline" to="/seeker/notifications">Notifications</Button>
+          </section>
           <section className="mt-6 space-y-4">
-            <h2 className="text-lg font-semibold text-navy">Recent searches</h2>
+            <h2 className="text-lg font-semibold text-ink">Matching opportunities</h2>
+            {matches.length === 0 ? (
+              <EmptyState title="No matching intentions" description={matchNotice} action={<Button to="/seeker/matches">Open match activity</Button>} />
+            ) : matches.slice(0, 3).map((item) => (
+              <OpportunityCard
+                key={item.id}
+                origin={item.originStation}
+                destination={item.destinationStation}
+                date={item.journeyDate}
+                travelClass={item.travelClass}
+                trainNumber={item.trainNumber}
+                trainName={item.trainName}
+                badge={statusLabel(item.status)}
+                note={matchNotice}
+                to={`/seeker/matches/${item.id}`}
+              />
+            ))}
+          </section>
+          <section className="mt-6 space-y-3">
+            <h2 className="text-lg font-semibold text-ink">Recent notifications</h2>
+            {notes.length === 0 ? (
+              <p className="text-sm text-muted">No notifications yet.</p>
+            ) : notes.slice(0, 3).map((item) => (
+              <Link key={item.id} to={item.href} className="block rounded-2xl border border-line bg-card px-4 py-3 transition hover:border-accent/40">
+                <span className="block text-sm font-semibold text-ink">{item.title}</span>
+                <span className="mt-1 block text-xs text-muted">{formatSubmitted(item.createdAt)} · {item.read ? 'Read' : 'Unread'}</span>
+              </Link>
+            ))}
+          </section>
+          <section className="mt-6 space-y-4">
+            <h2 className="text-lg font-semibold text-ink">Saved searches</h2>
             {searches.length === 0 ? (
               <EmptyState
                 title="No searches yet"

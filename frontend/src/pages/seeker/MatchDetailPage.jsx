@@ -63,7 +63,7 @@ export default function MatchDetailPage() {
   }
   if (!match) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-5">
+      <div className="rounded-2xl border border-line bg-card p-5">
         <p className="text-sm text-danger">{error || 'Could not load this match.'}</p>
         <Button className="mt-4" to="/seeker/matches">Back to matches</Button>
       </div>
@@ -74,12 +74,12 @@ export default function MatchDetailPage() {
     <div>
       <Link to="/seeker/matches" className="text-sm font-medium text-accent">Back to matches</Link>
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight text-navy">{match.originStation} → {match.destinationStation}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-ink">{match.originStation} → {match.destinationStation}</h1>
         <StatusBadge status={statusLabel(match.status)} />
       </div>
       <p className="mt-3 text-sm text-muted">{matchNotice}</p>
-      <section className="mt-4 rounded-2xl border border-line bg-white p-5 shadow-card">
-        <h2 className="text-lg font-semibold text-navy">Journey recorded by a contributor</h2>
+      <section className="mt-4 rounded-2xl border border-line bg-card p-5 shadow-card">
+        <h2 className="text-lg font-semibold text-ink">Journey recorded by a contributor</h2>
         <p className="mt-2 text-sm leading-6 text-muted">Names, phone numbers, and email addresses are not shown. This is a cancellation intention, not a seat you can take over.</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Fact label="From" value={match.originStation} />

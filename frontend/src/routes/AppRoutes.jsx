@@ -9,9 +9,10 @@ import DashboardLayout from '../layouts/DashboardLayout'
 import { adminNav, contributorNav, seekerNav } from './navigation'
 
 const LandingPage = lazy(() => import('../pages/LandingPage'))
+const AboutPage = lazy(() => import('../pages/AboutPage'))
+const DiscoverPage = lazy(() => import('../pages/DiscoverPage'))
 const LoginPage = lazy(() => import('../pages/LoginPage'))
 const RegisterPage = lazy(() => import('../pages/RegisterPage'))
-const JourneyResultsPage = lazy(() => import('../pages/JourneyResultsPage'))
 const MatchDetailsPage = lazy(() => import('../pages/MatchDetailsPage'))
 const NotificationsPage = lazy(() => import('../pages/NotificationsPage'))
 const ProfilePage = lazy(() => import('../pages/ProfilePage'))
@@ -39,7 +40,7 @@ function MissingPage() {
     <div className="mx-auto max-w-3xl px-4 py-16">
       <EmptyState
         title="Page not found"
-        description="That address is not part of the EasyTicket preview."
+        description="That address is not part of EasyTicket."
         action={<Button to="/">Back to home</Button>}
       />
     </div>
@@ -52,7 +53,9 @@ export default function AppRoutes() {
       <Routes>
           <Route element={<AppLayout />}>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/journeys" element={<JourneyResultsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/discover" element={<DiscoverPage />} />
+            <Route path="/journeys" element={<DiscoverPage />} />
             <Route path="/journeys/:id" element={<MatchDetailsPage />} />
           </Route>
           <Route element={<GuestRoute />}>
@@ -64,6 +67,7 @@ export default function AppRoutes() {
           <Route element={<ProtectedRoute role="CONTRIBUTOR" />}>
             <Route element={<DashboardLayout nav={contributorNav} />}>
               <Route path="/contributor" element={<ContributorDashboard />} />
+              <Route path="/contributor/discover" element={<DiscoverPage />} />
               <Route path="/contributor/intentions/new" element={<IntentionFormPage />} />
               <Route path="/contributor/journeys" element={<MyJourneysPage />} />
               <Route path="/contributor/journeys/:id" element={<IntentionDetailPage />} />
@@ -75,6 +79,7 @@ export default function AppRoutes() {
           <Route element={<ProtectedRoute role="SEEKER" />}>
             <Route element={<DashboardLayout nav={seekerNav} />}>
               <Route path="/seeker" element={<SeekerDashboard />} />
+              <Route path="/seeker/discover" element={<DiscoverPage />} />
               <Route path="/seeker/search" element={<SearchFormPage />} />
               <Route path="/seeker/searches" element={<MySearchesPage />} />
               <Route path="/seeker/searches/:id" element={<SearchDetailPage />} />
